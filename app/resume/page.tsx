@@ -10,7 +10,7 @@ export default function ResumePage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="max-w-5xl mx-auto px-6 md:px-12 py-8">
+      <div className="max-w-5xl mx-auto px-6 md:px-12 pt-14 pb-8">
         <header className="mb-8 flex items-center justify-between">
           <Link href="/" className="text-sm font-medium tracking-tight hover:text-primary transition-colors">
             ← Back
