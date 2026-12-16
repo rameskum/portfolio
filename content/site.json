@@ -1,11 +1,6 @@
 {
-  "wordmark": "RK®",
-  "location": "TORONTO · CA",
-  "statement": {
-    "accent": "quiet systems",
-    "leading": "I build the",
-    "trailing": "that keep business moving."
-  },
-  "email": "rameskum.corp@outlook.com",
+  "hint": "Pick a unit to open it.",
+  "resumeLabel": "RESUME",
+  "downloadLabel": "Download PDF",
   "resumePath": "/resume.pdf"
 }
