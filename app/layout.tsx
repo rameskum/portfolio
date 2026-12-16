@@ -1,25 +1,18 @@
 import type { Metadata } from 'next';
-import { Manrope, Newsreader, DM_Mono } from 'next/font/google';
+import { Schibsted_Grotesk } from 'next/font/google';
+import localFont from 'next/font/local';
 import { profile } from '@/lib/profile';
 import { SITE_URL } from '@/lib/seo';
 import './globals.css';
 
-const manrope = Manrope({
+const sans = Schibsted_Grotesk({
   subsets: ['latin'],
-  variable: '--font-manrope',
+  variable: '--font-schibsted',
 });
 
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  weight: ['400'],
-  style: ['italic'],
-  variable: '--font-newsreader',
-});
-
-const dmMono = DM_Mono({
-  subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-dm-mono',
+const pixel = localFont({
+  src: './fonts/departure-mono.woff2',
+  variable: '--font-departure',
 });
 
 // Routes declare their own complete metadata via pageMetadata (lib/seo.ts).
@@ -40,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${manrope.variable} ${newsreader.variable} ${dmMono.variable} font-sans antialiased`}>
+      <body className={`${sans.variable} ${pixel.variable} font-sans antialiased`}>
         {children}
       </body>
     </html>

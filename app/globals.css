@@ -1,25 +1,63 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-background: #f5f4ec;
-  --color-foreground: #111210;
-  --color-card: #fffcf7;
-  --color-card-foreground: #111210;
-  --color-primary: #e85a32;
-  --color-primary-foreground: #fffcf7;
-  --color-accent: #ff9277;
-  --color-accent-secondary: #ffc46a;
-  --color-muted: #e8e4da;
-  --color-muted-foreground: #5c574e;
-  --color-border: #b9bbb3;
-  --color-ring: #111210;
-  --color-success: #5fb27b;
+  --color-background: #dfe5e1;
+  --color-foreground: #1d2327;
+  --color-card: #fffef9;
+  --color-card-foreground: #1d2327;
+  --color-primary: #1f7a4f;
+  --color-primary-foreground: #f3fbf6;
+  --color-muted: #cbd4cf;
+  --color-muted-foreground: #48534f;
+  --color-border: #aeb8b5;
+  --color-ring: #1d2327;
 }
 
 @theme inline {
-  --font-sans: var(--font-manrope);
-  --font-serif: var(--font-newsreader);
-  --font-mono: var(--font-dm-mono);
+  --font-sans: var(--font-schibsted);
+}
+
+:root {
+  color-scheme: light dark;
+
+  --floor: #b9c4be;
+  --case: #20262b;
+  --case-edge: #12171a;
+  --plate: #414b53;
+  --plate-hi: #5a666f;
+  --plate-lo: #2e363c;
+  --unit-text: #f0f3f1;
+  --paper: #fffef9;
+  --paper-line: #aeb8b5;
+  --led: #59dd8f;
+  --panel-muted: #57625f;
+  --panel-edge: #1d2327;
+  --accent-text: #1b6b45;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #161c21;
+    --color-foreground: #e6ecea;
+    --color-card: #20282e;
+    --color-card-foreground: #e6ecea;
+    --color-muted: #1d252b;
+    --color-muted-foreground: #98a5a3;
+    --color-border: #3b464e;
+    --color-ring: #e6ecea;
+
+    --floor: #0e1216;
+    --case: #080b0d;
+    --case-edge: #030405;
+    --plate: #2a333a;
+    --plate-hi: #3b464e;
+    --plate-lo: #1b2227;
+    --unit-text: #dfe7e4;
+    --paper: #e9e7de;
+    --panel-muted: #98a5a3;
+    --panel-edge: #05080a;
+    --accent-text: #63c795;
+  }
 }
 
 @layer base {
@@ -31,12 +69,420 @@
   }
 }
 
-/* Slide-in for the CSS-only mobile nav panel (replays each time it opens). */
-@keyframes sheet-in {
-  from {
-    transform: translateX(100%);
+/* The homepage: a homelab rack whose units open the projects and the resume. */
+
+.rk {
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: max(100svh, 640px);
+  background: linear-gradient(
+    var(--color-background) 0 calc(100% - 92px),
+    var(--color-muted) calc(100% - 92px) calc(100% - 80px),
+    var(--floor) calc(100% - 80px)
+  );
+}
+
+/* The panels and the close control are placed against this box, so nothing
+   between it and them may be positioned or transformed. */
+.rk-page {
+  --rack: 400px;
+  --gap: 72px;
+  --start: 56px;
+  --end: 48px;
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-columns: var(--rack) 1fr;
+  column-gap: var(--gap);
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--end) 0 var(--start);
+}
+
+.rk-intro {
+  grid-area: 1 / 2;
+  padding-top: 118px;
+}
+.rk-nm {
+  font-family: var(--font-departure);
+  font-size: 44px;
+  line-height: 48px;
+  letter-spacing: -0.03em;
+}
+.rk-ti {
+  margin-top: 14px;
+  font-size: 21px;
+  line-height: 1.4;
+}
+.rk-hint {
+  margin-top: 34px;
+  color: var(--accent-text);
+  font-family: var(--font-departure);
+  font-size: 16.5px;
+}
+.rk-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 34px;
+  color: var(--color-muted-foreground);
+}
+.rk a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rk a:focus-visible,
+.rk-pb:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+.rk:has(details[open]) .rk-intro {
+  display: none;
+}
+
+.rk-left {
+  grid-area: 1 / 1;
+  align-self: end;
+  padding-bottom: 40px;
+}
+/* Behind the case without positioning the case (see .rk-page). */
+.rk-top {
+  position: relative;
+  z-index: -1;
+  height: 72px;
+}
+.rk-top svg {
+  position: absolute;
+  bottom: -4px;
+  display: block;
+  shape-rendering: crispEdges;
+}
+.rk-top .rk-sheet {
+  bottom: -24px;
+  left: 72px;
+  width: 128px;
+  height: 96px;
+  transition: transform 0.25s steps(4);
+}
+.rk-mug {
+  right: 44px;
+  width: 56px;
+  height: 64px;
+}
+.rk-left:has(.rk-item:first-child[open], .rk-item:first-child > summary:hover) .rk-sheet {
+  transform: translateY(-12px);
+}
+.rk-case {
+  padding: 16px 20px;
+  background: var(--case);
+  box-shadow:
+    0 -4px 0 var(--case-edge),
+    0 4px 0 var(--case-edge),
+    -4px 0 0 var(--case-edge),
+    4px 0 0 var(--case-edge);
+}
+.rk-feet {
+  height: 12px;
+  margin: 4px 24px 0;
+  background: linear-gradient(
+    90deg,
+    var(--case-edge) 0 32px,
+    transparent 32px calc(100% - 32px),
+    var(--case-edge) calc(100% - 32px)
+  );
+}
+
+.rk-item summary {
+  display: block;
+  margin-bottom: 4px;
+  cursor: pointer;
+  list-style: none;
+  outline: none;
+}
+.rk-item summary::-webkit-details-marker {
+  display: none;
+}
+.rk-u {
+  position: relative;
+  display: block;
+  height: 56px;
+  color: var(--unit-text);
+  transition: transform 0.18s steps(3);
+}
+.rk-u svg,
+.rk-blank svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  shape-rendering: crispEdges;
+}
+.rk-label {
+  position: absolute;
+  top: 0;
+  left: 52px;
+  font-family: var(--font-departure);
+  font-size: 16.5px;
+  line-height: 56px;
+  white-space: nowrap;
+}
+.rk-item summary:hover .rk-u {
+  transform: translateX(12px);
+}
+.rk-item[open] summary .rk-u {
+  transform: translateX(24px);
+}
+.rk-item summary:focus-visible .rk-u {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+.rk-blank {
+  position: relative;
+  height: 28px;
+  margin-bottom: 4px;
+}
+.rk-blank:last-child {
+  margin-bottom: 0;
+}
+
+/* The cable from the open unit to its panel. */
+.rk-item[open] .rk-u::after {
+  content: '';
+  position: absolute;
+  top: 24px;
+  left: 100%;
+  width: calc(var(--gap) - 4px);
+  height: 8px;
+  background: var(--color-primary);
+  box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.18);
+}
+
+.p-plate { fill: var(--plate); }
+.p-hi { fill: var(--plate-hi); }
+.p-lo { fill: var(--plate-lo); }
+.p-dk { fill: var(--case-edge); }
+.p-led { fill: var(--led); }
+.p-acc { fill: var(--color-primary); }
+.p-lab { fill: var(--unit-text); }
+.p-pap { fill: var(--paper); }
+.p-pl { fill: var(--paper-line); }
+.p-am { fill: #ffc04d; }
+.rk-item[open] summary .p-led { fill: var(--color-primary); }
+
+.rk-x {
+  display: none;
+  position: absolute;
+  top: 56px;
+  right: calc(var(--end) + 6px);
+  z-index: 6;
+  padding: 0 12px;
+  color: var(--color-card-foreground);
+  font-family: var(--font-departure);
+  font-size: 16.5px;
+  line-height: 44px;
+}
+.rk-item[open] .rk-x {
+  display: block;
+}
+.rk-item summary:focus-visible .rk-x {
+  outline: 2px solid var(--accent-text);
+  outline-offset: -4px;
+}
+
+.rk-pan {
+  position: absolute;
+  top: 56px;
+  right: var(--end);
+  bottom: 56px;
+  left: calc(var(--start) + var(--rack) + var(--gap));
+  display: flex;
+  flex-direction: column;
+  background: var(--color-card);
+  color: var(--color-card-foreground);
+  box-shadow:
+    0 -4px 0 var(--panel-edge),
+    0 4px 0 var(--panel-edge),
+    -4px 0 0 var(--panel-edge),
+    4px 0 0 var(--panel-edge);
+}
+.rk-ph {
+  padding: 10px 18px;
+  border-bottom: 4px solid var(--panel-edge);
+  font-family: var(--font-departure);
+  font-size: 16.5px;
+  line-height: 24px;
+}
+.rk-pb {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 26px 28px 28px;
+}
+.rk-fact {
+  color: var(--accent-text);
+  font-family: var(--font-departure);
+  font-size: 33px;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+}
+.rk-name {
+  margin-top: 14px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.rk-kind {
+  margin-top: 2px;
+  color: var(--panel-muted);
+}
+.rk-text {
+  max-width: 46ch;
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.rk-stack {
+  max-width: 46ch;
+  margin-top: 14px;
+  color: var(--panel-muted);
+  font-size: 15px;
+}
+.rk-go {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--accent-text);
+  font-size: 15px;
+  font-weight: 600;
+}
+.rk-dl {
+  margin-bottom: 18px;
+}
+.rk-dl .rk-go {
+  margin-top: 0;
+}
+.rk-pb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+  border: 1px solid #d5d5d5;
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rk-u .blink {
+    animation: rk-blink 2.4s steps(1) infinite;
   }
-  to {
-    transform: translateX(0);
+  .rk-item:nth-of-type(2n) .blink {
+    animation-delay: 0.7s;
+  }
+  .rk-item:nth-of-type(3n) .blink {
+    animation-delay: 1.5s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rk * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@keyframes rk-blink {
+  0%, 70% { opacity: 1; }
+  78% { opacity: 0.25; }
+  86%, 100% { opacity: 1; }
+}
+
+@media (max-width: 860px) {
+  .rk-page {
+    --rack: 340px;
+    --gap: 56px;
+    --start: 28px;
+    --end: 24px;
+  }
+  .rk-nm {
+    font-size: 33px;
+    line-height: 40px;
+  }
+}
+
+/* Phones: the rack stands at the bottom and an open panel covers it. */
+@media (max-width: 720px) {
+  .rk {
+    min-height: max(100svh, 740px);
+  }
+  .rk-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0 24px;
+  }
+  .rk-intro,
+  .rk:has(details[open]) .rk-intro {
+    display: block;
+    padding-top: 26px;
+  }
+  .rk-nm {
+    line-height: 38px;
+  }
+  .rk-ti {
+    margin-top: 6px;
+    font-size: 17px;
+  }
+  .rk-hint {
+    margin-top: 12px;
+  }
+  .rk-links {
+    gap: 8px 18px;
+    margin-top: 10px;
+  }
+  .rk-left {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    padding-bottom: 36px;
+  }
+  .rk-case {
+    padding: 12px;
+  }
+  .rk-item summary:hover .rk-u,
+  .rk-item[open] summary .rk-u {
+    transform: none;
+  }
+  .rk-item[open] .rk-u::after {
+    display: none;
+  }
+  /* The open panel covers the other units, so they leave the tab order. */
+  .rk:has(details[open]) .rk-item:not([open]) summary {
+    visibility: hidden;
+  }
+  .rk:has(details[open]) :is(.rk-hint, .rk-links) {
+    visibility: hidden;
+  }
+  .rk-pan {
+    top: 112px;
+    right: 12px;
+    bottom: 16px;
+    left: 12px;
+    z-index: 5;
+  }
+  .rk-x {
+    top: 112px;
+    right: 18px;
+  }
+  .rk-pb {
+    padding: 20px 20px 24px;
+  }
+  .rk-top .rk-sheet {
+    left: 40px;
+  }
+}
+@media (max-width: 360px) {
+  .rk-label {
+    left: 36px;
+    font-size: 14px;
   }
 }
