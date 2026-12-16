@@ -10,6 +10,7 @@
     "kind": "Self-hosted platform",
     "years": "2021–now",
     "text": "Eight hosts described in one repository. A change is checked, then GitHub Actions deploys it with Docker Compose, Ansible and OpenTofu.",
+    "flow": ["Change", "Checks", "Deploy", "8 hosts"],
     "stack": "Proxmox, Docker, Ansible, OpenTofu, Traefik, GitHub Actions"
   },
   {
@@ -23,6 +24,7 @@
     "kind": "Shared household ledger",
     "years": "2026–now",
     "text": "Import bank statements, split each expense between the people it belongs to, and settle up every cycle, exact to the cent.",
+    "flow": ["Import", "Split", "Settle"],
     "stack": "Next.js, TypeScript, PostgreSQL, Drizzle, Clerk",
     "link": {
       "label": "Open TallyNest",
@@ -40,6 +42,7 @@
     "kind": "Reproducible Ubuntu setup",
     "years": "2026–now",
     "text": "One command sets up the same Ubuntu machine every time.",
+    "flow": ["One command", "Same machine"],
     "stack": "Nix, Home Manager",
     "link": {
       "label": "View the code",
@@ -57,6 +60,7 @@
     "kind": "Two Next.js apps",
     "years": "2024",
     "text": "An admin for products and orders across several shops, and the storefront that sells from it.",
+    "flow": ["Admin", "Products", "Storefront"],
     "stack": "Next.js, Prisma, PostgreSQL, Stripe, Clerk",
     "link": {
       "label": "View the code",
