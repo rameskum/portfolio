@@ -73,7 +73,8 @@
   }
 }
 
-/* The homepage: a homelab rack whose units open the projects and the resume. */
+/* The homepage: a homelab rack whose units open About, the resume, the projects
+   and the dog. */
 
 html:has(.rk) {
   font-size: clamp(100%, min(0.93vw, 1.85vh), 175%);
@@ -154,7 +155,8 @@ html:has(.rk) {
 /* With a panel open the name and links move above the rack. */
 .rk:has(details[open]) .rk-intro {
   grid-area: 1 / 1;
-  padding: 2rem 0 0;
+  /* Room for the resume sheet to lift without covering the links. */
+  padding: 2rem 0 0.75rem;
 }
 .rk:has(details[open]) .rk-nm {
   font-size: 2.125rem;
@@ -586,9 +588,9 @@ html:has(.rk) {
 /* Wide screens: one scene across the middle, with the window and Joey. */
 @media (min-width: 1100px) {
   .rk:not(:has(details[open])) .rk-page {
-    grid-template-columns: auto var(--rack) 16rem;
+    grid-template-columns: auto var(--rack) min(17.7vw, 19rem);
     justify-content: center;
-    column-gap: clamp(3rem, 6vw, 7rem);
+    column-gap: clamp(3rem, 5vw, 6rem);
     max-width: none;
     padding: 0 2rem;
   }
@@ -596,6 +598,17 @@ html:has(.rk) {
     grid-area: 1 / 1 / 3;
     align-self: center;
     padding-top: 0;
+  }
+  /* The sizes follow the width, so the scene still fits at 1100px. */
+  .rk:not(:has(details[open])) .rk-nm {
+    font-size: clamp(2.75rem, 4.1vw, 4.4rem);
+    line-height: 1.15;
+  }
+  .rk:not(:has(details[open])) .rk-ti {
+    font-size: clamp(1.3125rem, 1.4vw, 1.5rem);
+  }
+  .rk-text {
+    font-size: clamp(1.0625rem, 1.35vw, 1.45rem);
   }
   .rk:not(:has(details[open])) .rk-left {
     grid-area: 1 / 2 / 3;
@@ -613,8 +626,11 @@ html:has(.rk) {
   }
   .rk-bed .rk-sleep {
     display: block;
-    width: 100%;
-    border-bottom: 0.75rem solid var(--color-primary);
+    width: calc(100% + 2rem);
+    margin: 0 -1rem;
+    /* The rug reaches past the dog on both sides. */
+    padding: 0 1rem;
+    border-bottom: 1.2rem solid var(--color-primary);
     border-radius: 0 0 0.5rem 0.5rem;
   }
   .rk:not(:has(details[open])) .rk-nap {
@@ -628,6 +644,19 @@ html:has(.rk) {
     --gap: 3.5rem;
     --start: 1.75rem;
     --end: 1.5rem;
+  }
+  /* The narrower rack leaves the dog room only between the sheet and the mug. */
+  .rk-top .rk-sheet {
+    left: 1.5rem;
+    width: 6rem;
+    height: 4.5rem;
+  }
+  .rk-top .rk-nap {
+    left: calc(50% - 2rem);
+    width: 4.5rem;
+  }
+  .rk-mug {
+    right: 1.5rem;
   }
   .rk-nm {
     font-size: 2.0625rem;
@@ -722,18 +751,6 @@ html:has(.rk) {
   }
   .rk-pb {
     padding: 1.25rem 1.25rem 1.5rem;
-  }
-  .rk-top .rk-sheet {
-    left: 1.5rem;
-    width: 6rem;
-    height: 4.5rem;
-  }
-  .rk-top .rk-nap {
-    left: calc(50% - 2rem);
-    width: 4.5rem;
-  }
-  .rk-mug {
-    right: 1.5rem;
   }
 }
 @media (max-width: 360px) {

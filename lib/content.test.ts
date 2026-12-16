@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildContent } from './content';
+import { about, buildContent } from './content';
 
 const project = (over: Record<string, unknown>) => ({
   id: 'p',
@@ -24,6 +24,13 @@ const base = {
   about: { label: 'A', fact: 'F', place: 'P', lead: 'L', groups: [] },
   dog: { label: 'D', name: 'N', kind: 'K', text: 'T', caption: 'C' },
 };
+
+// Locked content rule in README.md: the location, wherever shown.
+describe('content', () => {
+  it('keeps the locked location', () => {
+    expect(about.place).toBe('TORONTO · CA');
+  });
+});
 
 describe('buildContent', () => {
   it('drops hidden items and orders the rest', () => {

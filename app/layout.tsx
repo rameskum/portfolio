@@ -35,8 +35,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${sans.variable} ${pixel.variable} font-sans antialiased`}>
-        {children}
         <LightSwitch />
+        {children}
       </body>
     </html>
   );

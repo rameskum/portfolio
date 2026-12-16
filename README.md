@@ -23,7 +23,7 @@ A one-screen homepage drawn as a room with a homelab rack and a sleeping dog: ea
 Edit files, not React:
 
 - `content/profile.md` — name, job title, headline and SEO descriptions
-- `content/projects.json` — one entry per rack unit, with `enabled` and `order`
+- `content/projects.json` — one entry per project unit, with `enabled` and `order`
 - `content/about.json`, `content/dog.json` — the About and dog units
 - `content/socials.json` — the links under the name
 - `content/site.json` — the hint, labels and resume path
@@ -58,7 +58,7 @@ Netlify (`netlify.toml`): builds with `pnpm build`, publishes `.next`. `www.rame
 
 ## Version history
 
-- **v4** — Homelab rack: projects and resume only
+- **v4** — Homelab rack: About, projects, resume and the dog
 - v3 — Editorial engineer (Next.js App Router full rewrite; was CRA + Sass)
 - v2 — dark + teal (rejected)
 - v1 — sky theme CRA

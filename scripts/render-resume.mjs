@@ -13,8 +13,8 @@ await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 
 let page = 0;
-// Scale 2 keeps the small print sharp on a high-density screen.
-for await (const image of await pdf(fileURLToPath(source), { scale: 2 })) {
+// Scale 3 keeps the small print sharp on a high-density screen.
+for await (const image of await pdf(fileURLToPath(source), { scale: 3 })) {
   page += 1;
   await writeFile(new URL(`page-${page}.png`, out), image);
 }
