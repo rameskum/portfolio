@@ -1,25 +1,54 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-background: #dfe5e1;
-  --color-foreground: #1d2327;
-  --color-card: #fffef9;
-  --color-card-foreground: #1d2327;
+  --color-background: #161c21;
+  --color-foreground: #e6ecea;
+  --color-card: #20282e;
+  --color-card-foreground: #e6ecea;
   --color-primary: #1f7a4f;
   --color-primary-foreground: #f3fbf6;
-  --color-muted: #cbd4cf;
-  --color-muted-foreground: #48534f;
-  --color-border: #aeb8b5;
-  --color-ring: #1d2327;
+  --color-muted: #1d252b;
+  --color-muted-foreground: #98a5a3;
+  --color-border: #3b464e;
+  --color-ring: #e6ecea;
 }
 
 @theme inline {
   --font-sans: var(--font-schibsted);
 }
 
+/* Dark by default; the light switch turns the light colours on. */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
+  --floor: #0e1216;
+  --case: #080b0d;
+  --case-edge: #030405;
+  --plate: #2a333a;
+  --plate-hi: #3b464e;
+  --plate-lo: #1b2227;
+  --unit-text: #dfe7e4;
+  --paper: #e9e7de;
+  --paper-line: #aeb8b5;
+  --led: #59dd8f;
+  --panel-muted: #98a5a3;
+  --panel-edge: #05080a;
+  --accent-text: #63c795;
+  --night: #0b1a2b;
+  --moon: #f1d597;
+}
+
+:root:has(#lights:checked) {
+  color-scheme: light;
+
+  --color-background: #dfe5e1;
+  --color-foreground: #1d2327;
+  --color-card: #fffef9;
+  --color-card-foreground: #1d2327;
+  --color-muted: #cbd4cf;
+  --color-muted-foreground: #48534f;
+  --color-border: #aeb8b5;
+  --color-ring: #1d2327;
   --floor: #b9c4be;
   --case: #20262b;
   --case-edge: #12171a;
@@ -28,36 +57,11 @@
   --plate-lo: #2e363c;
   --unit-text: #f0f3f1;
   --paper: #fffef9;
-  --paper-line: #aeb8b5;
-  --led: #59dd8f;
   --panel-muted: #57625f;
   --panel-edge: #1d2327;
   --accent-text: #1b6b45;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: #161c21;
-    --color-foreground: #e6ecea;
-    --color-card: #20282e;
-    --color-card-foreground: #e6ecea;
-    --color-muted: #1d252b;
-    --color-muted-foreground: #98a5a3;
-    --color-border: #3b464e;
-    --color-ring: #e6ecea;
-
-    --floor: #0e1216;
-    --case: #080b0d;
-    --case-edge: #030405;
-    --plate: #2a333a;
-    --plate-hi: #3b464e;
-    --plate-lo: #1b2227;
-    --unit-text: #dfe7e4;
-    --paper: #e9e7de;
-    --panel-muted: #98a5a3;
-    --panel-edge: #05080a;
-    --accent-text: #63c795;
-  }
+  --night: #a9d3ea;
+  --moon: #ffc04d;
 }
 
 @layer base {
@@ -304,7 +308,8 @@ html:has(.rk) {
 .p-cream { fill: #f1d597; }
 .p-nose { fill: #14110f; }
 .p-frame { fill: var(--plate-hi); }
-.p-night { fill: #0b1a2b; }
+.p-night { fill: var(--night); }
+.p-moon { fill: var(--moon); }
 .rk-item[open] summary .p-led { fill: var(--color-primary); }
 
 .rk-x {
@@ -519,6 +524,63 @@ html:has(.rk) {
   0%, 70% { opacity: 1; }
   78% { opacity: 0.25; }
   86%, 100% { opacity: 1; }
+}
+
+/* The light switch, in the corner above every panel. */
+.rk-switch {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  cursor: pointer;
+  font-family: var(--font-departure);
+  font-size: 0.875rem;
+  color: var(--color-muted-foreground);
+}
+.rk-switch input {
+  position: absolute;
+  opacity: 0;
+}
+.rk-track {
+  position: relative;
+  width: 3rem;
+  height: 1.5rem;
+  background: var(--case);
+  box-shadow: 0 0 0 4px var(--case-edge);
+}
+.rk-track::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: 1rem;
+  background: var(--paper-line);
+}
+.rk-switch input:checked + .rk-track::after {
+  left: calc(100% - 1rem - 4px);
+  background: #ffc04d;
+}
+.rk-switch input:focus-visible + .rk-track {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rk-track::after {
+    transition: left 0.15s steps(3);
+  }
+}
+@media (max-width: 720px) {
+  .rk-switch-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
 /* Wide screens: one scene across the middle, with the window and Joey. */
