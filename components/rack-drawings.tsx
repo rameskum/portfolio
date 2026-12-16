@@ -35,7 +35,22 @@ const screen: Rect = ['p-dk', 60, 2, 25, 10];
 
 const range = (length: number) => Array.from({ length }, (_, i) => i);
 
-const UNIT_ART: Record<DrawingKey | 'resume', Rect[]> = {
+export type UnitDrawing = DrawingKey | 'about' | 'resume' | 'dog';
+
+const UNIT_ART: Record<UnitDrawing, Rect[]> = {
+  // Head and shoulders.
+  about: [screen, ['p-lab', 71, 3, 4, 4], ['p-led', 68, 8, 10, 3]],
+  // A golden retriever's face.
+  dog: [
+    screen,
+    ['p-gold', 70, 3, 6, 8],
+    ['p-fur', 67, 4, 3, 6],
+    ['p-fur', 76, 4, 3, 6],
+    ['p-cream', 71, 7, 4, 4],
+    ['p-nose', 71, 5, 1, 1],
+    ['p-nose', 74, 5, 1, 1],
+    ['p-nose', 72, 7, 2, 1],
+  ],
   resume: [
     ['p-dk', 50, 5, 35, 4],
     ['p-pap', 52, 5, 31, 1],
@@ -44,7 +59,7 @@ const UNIT_ART: Record<DrawingKey | 'resume', Rect[]> = {
   // Eight drive bays, one for each host, in two groups of four.
   bays: range(8).flatMap((i): Rect[] => {
     const x = 60 + i * 3 + (i > 3 ? 1 : 0);
-    return [['p-dk', x, 2, 2, 10], ['p-led', x, 10, 1, 1]];
+    return [['p-bay', x, 2, 2, 10], ['p-led', x, 10, 1, 1]];
   }),
   // Tally marks struck through.
   tally: [
@@ -66,7 +81,31 @@ const UNIT_ART: Record<DrawingKey | 'resume', Rect[]> = {
   ],
 };
 
-export function UnitArt({ drawing }: { drawing: DrawingKey | 'resume' }) {
+// A project's own drawing again, without the unit around it, for its panel.
+export function Screen({ drawing }: { drawing: DrawingKey }) {
+  return (
+    <svg className="rk-screen" viewBox="60 2 25 10" shapeRendering="crispEdges" aria-hidden="true">
+      <Pixels rects={UNIT_ART[drawing]} />
+    </svg>
+  );
+}
+
+export function Window() {
+  return (
+    <svg className="rk-window" viewBox="0 0 32 26" shapeRendering="crispEdges" aria-hidden="true">
+      <Pixels
+        rects={[
+          ['p-frame', 0, 0, 32, 26],
+          ['p-night', 1, 1, 14, 24],
+          ['p-night', 17, 1, 14, 24],
+          ['p-cream', 24, 4, 4, 4],
+        ]}
+      />
+    </svg>
+  );
+}
+
+export function UnitArt({ drawing }: { drawing: UnitDrawing }) {
   return (
     <Art viewBox="0 0 90 14">
       <Pixels rects={[...plate(14), ...screws]} />

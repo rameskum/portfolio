@@ -41,8 +41,27 @@ export const ProjectSchema = ContentFlagsSchema.extend({
   kind: z.string(),
   years: z.string(),
   text: z.string(),
+  // The steps drawn as a row of boxes under the text.
+  flow: z.array(z.string()),
+  // Comma-separated; the panel shows one chip per name.
   stack: z.string(),
   link: z.object({ label: z.string(), href: z.string().url() }).optional(),
+});
+
+export const AboutSchema = z.object({
+  label: z.string(),
+  fact: z.string(),
+  place: z.string(),
+  lead: z.string(),
+  groups: z.array(z.object({ title: z.string(), text: z.string() })),
+});
+
+export const DogSchema = z.object({
+  label: z.string(),
+  name: z.string(),
+  kind: z.string(),
+  text: z.string(),
+  caption: z.string(),
 });
 
 export type Profile = z.infer<typeof ProfileSchema>;

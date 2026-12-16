@@ -2,7 +2,7 @@
 
 Personal portfolio site for Ramesh Kumar, senior backend & data engineer. Live at [rameskum.com](https://rameskum.com).
 
-A one-screen homepage drawn as a homelab rack: each unit opens a project, and one opens the resume. A `/resume` page views and downloads the PDF.
+A one-screen homepage drawn as a room with a homelab rack and a sleeping dog: each unit opens a page about me, a project, the resume or the dog. A `/resume` page views and downloads the PDF.
 
 ## Tech Stack
 
@@ -15,6 +15,7 @@ A one-screen homepage drawn as a homelab rack: each unit opens a project, and on
 
 - Light and dark follow the visitor's device; green accent (`#1f7a4f`)
 - Departure Mono for the rack's labels and headings, Schibsted Grotesk for the rest, both served from the site
+- The whole homepage grows with a large screen; narrower screens drop the window and put the dog on the rack
 - The homepage ships no script of its own: units are native `<details>` elements sharing one name, and each has an address such as `/#tallynest`
 
 ## Content
@@ -23,6 +24,7 @@ Edit files, not React:
 
 - `content/profile.md` — name, job title, headline and SEO descriptions
 - `content/projects.json` — one entry per rack unit, with `enabled` and `order`
+- `content/about.json`, `content/dog.json` — the About and dog units
 - `content/socials.json` — the links under the name
 - `content/site.json` — the hint, labels and resume path
 - `public/resume.pdf` — the resume. It is written only here: replace the file and the next build redraws the pages on the homepage

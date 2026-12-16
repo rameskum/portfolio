@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio for Ramesh Kumar: a homepage that holds the projects and the resume, plus a resume page.
+Personal portfolio for Ramesh Kumar: a homepage that holds an introduction, the projects, the resume and the dog, plus a resume page.
 
 ## Language
 
@@ -8,7 +8,7 @@ Personal portfolio for Ramesh Kumar: a homepage that holds the projects and the 
 The drawn homelab rack that is the homepage.
 
 **Unit**:
-One slot of the Rack that can be opened: a Project or the resume. The patch panel and vent are drawing only and are not Units.
+One slot of the Rack that can be opened: About, the resume, a Project or the Dog. The patch panel and vent are drawing only and are not Units.
 _Avoid_: Card, tile, button
 
 **Panel**:

@@ -12,6 +12,7 @@ const project = (over: Record<string, unknown>) => ({
   kind: 'K',
   years: '2024',
   text: 'T',
+  flow: [],
   stack: 'S',
   ...over,
 });
@@ -20,6 +21,8 @@ const base = {
   site: { hint: 'H', resumeLabel: 'R', downloadLabel: 'D', resumePath: '/r.pdf' },
   socials: [],
   projects: [],
+  about: { label: 'A', fact: 'F', place: 'P', lead: 'L', groups: [] },
+  dog: { label: 'D', name: 'N', kind: 'K', text: 'T', caption: 'C' },
 };
 
 describe('buildContent', () => {
