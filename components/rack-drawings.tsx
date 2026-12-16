@@ -98,7 +98,7 @@ export function Window() {
           ['p-frame', 0, 0, 32, 26],
           ['p-night', 1, 1, 14, 24],
           ['p-night', 17, 1, 14, 24],
-          ['p-cream', 24, 4, 4, 4],
+          ['p-moon', 24, 4, 4, 4],
         ]}
       />
     </svg>

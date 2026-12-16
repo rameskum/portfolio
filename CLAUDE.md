@@ -23,7 +23,7 @@ pnpm start        # serve the production build
 
 ## Architecture
 
-Single-screen site. `app/page.tsx` is `force-static` and renders `components/rack.tsx`: a drawn homelab rack with units for About, the resume, each project and the dog. From 1100px wide a closed page also shows a window and the sleeping dog beside the rack, and the root font size grows with the screen. The only other route is `app/resume` (PDF viewer for `public/resume.pdf`). The homepage is intentionally zero-JS: each unit is a `<details>` sharing `name="rack"`, and each panel's `id` sits inside its `<details>` so the browser opens it from a fragment such as `/#tallynest`. Avoid `'use client'` and client-side hooks there.
+Single-screen site. `app/page.tsx` is `force-static` and renders `components/rack.tsx`: a drawn homelab rack with units for About, the resume, each project and the dog. From 1100px wide a closed page also shows a window and the sleeping dog beside the rack, and the root font size grows with the screen. The only other route is `app/resume` (PDF viewer for `public/resume.pdf`). The homepage works without client JavaScript: each unit is a `<details>` sharing `name="rack"`, and each panel's `id` sits inside its `<details>` so the browser opens it from a fragment such as `/#tallynest`. Avoid `'use client'` and client-side hooks there. The one inline script, in `components/light-switch.tsx`, remembers the light switch; the switch itself is CSS.
 
 The open panel and its `[x]` close control are absolutely placed against `.rk-page` (`app/globals.css`), so no element between it and them may be positioned or transformed. The `[x]` is part of the `<summary>`, which is why it closes without script.
 
@@ -64,7 +64,7 @@ Do not change these without being asked:
 
 - Import alias `@/*` maps to the repo root (e.g. `@/lib/content`, `@/components/ui/button`).
 - `components/ui/` holds the shadcn-style Button used by `/resume`.
-- Colours are tokens in `app/globals.css` (Tailwind 4 `@theme`, overridden for dark), and the two fonts (Schibsted Grotesk, Departure Mono) are set up in `app/layout.tsx`.
+- Colours are tokens in `app/globals.css` (Tailwind 4 `@theme`, dark by default and overridden while the light switch is on), and the two fonts (Schibsted Grotesk, Departure Mono) are set up in `app/layout.tsx`.
 
 ## Agent skills
 

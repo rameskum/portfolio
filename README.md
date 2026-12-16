@@ -13,10 +13,10 @@ A one-screen homepage drawn as a room with a homelab rack and a sleeping dog: ea
 
 ## Design
 
-- Light and dark follow the visitor's device; green accent (`#1f7a4f`)
+- Dark by default, with a light switch in the corner that remembers the choice; green accent (`#1f7a4f`)
 - Departure Mono for the rack's labels and headings, Schibsted Grotesk for the rest, both served from the site
 - The whole homepage grows with a large screen; narrower screens drop the window and put the dog on the rack
-- The homepage ships no script of its own: units are native `<details>` elements sharing one name, and each has an address such as `/#tallynest`
+- The homepage's only script of its own remembers the light switch: units are native `<details>` elements sharing one name, and each has an address such as `/#tallynest`
 
 ## Content
 

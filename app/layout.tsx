@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Schibsted_Grotesk } from 'next/font/google';
 import localFont from 'next/font/local';
+import { LightSwitch } from '@/components/light-switch';
 import { profile } from '@/lib/profile';
 import { SITE_URL } from '@/lib/seo';
 import './globals.css';
@@ -35,6 +36,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${sans.variable} ${pixel.variable} font-sans antialiased`}>
         {children}
+        <LightSwitch />
       </body>
     </html>
   );
