@@ -51,6 +51,7 @@ Netlify (`netlify.toml`): builds with `pnpm build`, publishes `.next`. `www.rame
 
 - Headline: "Senior Backend & Data Engineer | Java, Data Platforms & Cloud Modernization"
 - Location, wherever shown: "TORONTO · CA" only (never "Open to opportunities")
+- Metrics, wherever shown: 20→2 min · weeks→days · −25% overhead
 - Experience: 10+ years everywhere (never 7+)
 
 ## Version history

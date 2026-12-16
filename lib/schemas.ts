@@ -22,16 +22,13 @@ export const SocialSchema = ContentFlagsSchema.extend({
 });
 
 // Single source of truth for the person's profile copy, parsed from
-// content/profile.md (frontmatter + bio body). Experience length and all
+// the frontmatter of content/profile.md. Experience length and all
 // identity strings live here, not hardcoded in components or metadata.
 export const ProfileSchema = z.object({
   name: z.string(),
   headline: z.string(),
   jobTitle: z.string(),
-  identityStack: z.string(),
-  statusLabel: z.string(),
   yearsOfExperience: z.string(),
-  summary: z.string(),
   metaDescription: z.string(),
 });
 

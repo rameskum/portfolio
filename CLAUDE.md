@@ -57,6 +57,7 @@ Do not change these without being asked:
 
 - Headline: "Senior Backend & Data Engineer | Java, Data Platforms & Cloud Modernization" (in the Person JSON-LD and the resume PDF)
 - Location, wherever shown, is "TORONTO · CA" only (never "Open to opportunities")
+- Metrics, wherever shown: 20→2 min · weeks→days · −25% overhead
 - Experience is "10+ years" everywhere (never "7+")
 
 ## Conventions

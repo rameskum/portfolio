@@ -2,6 +2,7 @@
 // not display a PDF embedded in a page, and the PDF stays the only place the
 // resume is written.
 import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { pdf } from 'pdf-to-img';
 
 const out = new URL('../public/resume-pages/', import.meta.url);
@@ -13,7 +14,7 @@ await mkdir(out, { recursive: true });
 
 let page = 0;
 // Scale 2 keeps the small print sharp on a high-density screen.
-for await (const image of await pdf(source.pathname, { scale: 2 })) {
+for await (const image of await pdf(fileURLToPath(source), { scale: 2 })) {
   page += 1;
   await writeFile(new URL(`page-${page}.png`, out), image);
 }
