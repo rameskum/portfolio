@@ -65,7 +65,7 @@ export function personJsonLd() {
     name: profile.name,
     url: SITE_URL,
     jobTitle: profile.jobTitle,
-    description: profile.metaDescription,
+    description: `${profile.headline}. ${profile.metaDescription}`,
     knowsAbout: [
       'Java',
       'Spring Boot',

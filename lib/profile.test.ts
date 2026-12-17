@@ -5,11 +5,8 @@ const fields = {
   name: 'Ada',
   headline: 'Engineer | Math: Machines',
   jobTitle: 'Engineer',
-  identityStack: 'A · B',
-  statusLabel: 'ENGINEER',
   yearsOfExperience: '"10+"',
-  summary: "'Short summary'",
-  metaDescription: 'Meta',
+  metaDescription: "'Short meta'",
 };
 
 const doc = (lines: string[]) => `---\n${lines.join('\n')}\n---\nBody text that is ignored.\n`;
@@ -20,7 +17,7 @@ describe('parseProfile', () => {
     const parsed = parseProfile(doc(lines));
     expect(parsed.headline).toBe('Engineer | Math: Machines');
     expect(parsed.yearsOfExperience).toBe('10+');
-    expect(parsed.summary).toBe('Short summary');
+    expect(parsed.metaDescription).toBe('Short meta');
   });
 
   it('handles CRLF line endings and comments', () => {
@@ -41,7 +38,7 @@ describe('parseProfile', () => {
   });
 
   it('throws on a repeated key, naming the line', () => {
-    expect(() => parseProfile(doc([...lines, 'name: Other']))).toThrow(/line 10 repeats the key "name"/);
+    expect(() => parseProfile(doc([...lines, 'name: Other']))).toThrow(/line 7 repeats the key "name"/);
   });
 
   it('throws when a required field is missing', () => {

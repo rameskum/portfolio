@@ -12,5 +12,19 @@
     "order": 2,
     "label": "LinkedIn",
     "href": "https://linkedin.com/in/rameskum"
+  },
+  {
+    "id": "blog",
+    "enabled": true,
+    "order": 3,
+    "label": "Blog",
+    "href": "https://blogs.rameskum.com"
+  },
+  {
+    "id": "email",
+    "enabled": true,
+    "order": 4,
+    "label": "Email",
+    "href": "mailto:rameskum.corp@outlook.com"
   }
 ]

@@ -27,3 +27,6 @@ yarn-error.log*
 .cache
 # typescript
 *.tsbuildinfo
+
+# Rendered from public/resume.pdf by scripts/render-resume.mjs
+/public/resume-pages/
