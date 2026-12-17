@@ -68,7 +68,7 @@ export function personJsonLd() {
     name: profile.name,
     url: SITE_URL,
     jobTitle: profile.jobTitle,
-    description: profile.metaDescription,
+    description: `${profile.headline}. ${profile.metaDescription}`,
     sameAs: socials.filter((link) => SAME_AS_IDS.includes(link.id)).map((link) => link.href),
     knowsAbout: [
       'Java',

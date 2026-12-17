@@ -2,14 +2,14 @@
 
 Personal portfolio site for Ramesh Kumar, senior backend & data engineer. Live at [rameskum.com](https://rameskum.com).
 
-A one-screen homepage drawn as a room with a homelab rack and a sleeping dog: each unit opens a page about me, a project, the resume or the dog. A `/resume` page shows the resume as text, generated from the PDF, with a PDF download.
+A one-screen homepage drawn as a room with a homelab rack and a sleeping dog: each unit opens a page about me, a project, the resume or the dog. A `/resume` page shows the resume as text, generated from the PDF, with the PDF viewer and a download.
 
 ## Tech Stack
 
 - **Next.js 16** (App Router) with TypeScript and **React 19**
 - **Tailwind CSS 4**, with the rack drawn in plain CSS and inline SVG
 - **Zod 4** for build-time validation of the content files
-- **pdf-to-img**, a build-only dependency that pictures the resume pages
+- **pdf-to-img**, a build-only dependency that pictures the resume pages; its pdfjs also reads the resume text
 
 ## Design
 
@@ -32,7 +32,7 @@ Edit files, not React:
 ## Routes
 
 - `/` — the rack
-- `/resume` — the resume as text read from the PDF, and a PDF download
+- `/resume` — the resume as text read from the PDF, a PDF viewer and a download
 - `/writing`, `/writing/*` — 301 redirect to `blogs.rameskum.com`
 
 ## Development
