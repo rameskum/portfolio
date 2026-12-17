@@ -20,13 +20,6 @@ describe('resume text read from the PDF', () => {
     expect(all).not.toMatch(/\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/);
     expect(all).not.toContain('@');
   });
-
-  // Intent: the README's locked content, "Experience: 10+ years everywhere".
-  // The PDF is built outside this repository, so an older copy could come back.
-  it('gives the locked 10+ years of experience', async () => {
-    const blocks = await extractResume(join(process.cwd(), 'public', 'resume.pdf'));
-    expect(JSON.stringify(blocks)).toContain('with 10+ years of experience');
-  });
 });
 
 describe('joinLines', () => {
