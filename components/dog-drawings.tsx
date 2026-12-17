@@ -75,9 +75,9 @@ export function SleepingDog({ className }: { className: string }) {
 // Joey as it is drawn on the main page, where he moves. Each pose is a stack of
 // rows placed at an offset, so a pose taller than the 24 by 9 box overflows
 // upward instead of moving the page. A colour is one path of horizontal runs,
-// which keeps this drawing small; each run is a hair over its size, as the
-// cells above are, so no seam shows between neighbours; the dogs inside the panels never move and
-// stay as they are above.
+// which keeps this drawing small. Each run is a hair over its size, as the
+// cells above are, so no seam shows between neighbours. The dogs inside the
+// panels never move and stay as they are above.
 type Pose = [rows: string[], x: number, y: number];
 
 const BREATH: Pose = [[
