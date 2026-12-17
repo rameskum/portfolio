@@ -49,7 +49,7 @@ Next.js merges `openGraph`/`twitter` metadata shallowly, so a route that declare
 
 ### Deployment
 
-Netlify (`netlify.toml`, `@netlify/plugin-nextjs`): `www` to apex 301 redirect and explicit cache headers for static assets. Fingerprinted `/_next/static/*` is immutable; `public/` images, icons, and `resume.pdf` are revalidated. Dependabot (`.github/dependabot.yml`) opens weekly npm and GitHub Actions update PRs: react packages are grouped, other minor and patch bumps are grouped, and `@types/node` majors are ignored so it does not jump ahead of the Node runtime. The `automerge` job in `build.yml` squash-merges a Dependabot PR once CI passes, unless it contains a major bump (those need a manual review).
+Netlify (`netlify.toml`, `@netlify/plugin-nextjs`): `www` to apex 301 redirect and explicit cache headers for static assets. Fingerprinted `/_next/static/*` is immutable; `public/` images and icons are revalidated. `resume.pdf` is never cached, so a deploy replaces it at once; a low `max-age` would not do that, because Cloudflare in front of the site raises it to 4 hours. Dependabot (`.github/dependabot.yml`) opens weekly npm and GitHub Actions update PRs: react packages are grouped, other minor and patch bumps are grouped, and `@types/node` majors are ignored so it does not jump ahead of the Node runtime. The `automerge` job in `build.yml` squash-merges a Dependabot PR once CI passes, unless it contains a major bump (those need a manual review).
 
 ## Locked content rules (from README)
 
