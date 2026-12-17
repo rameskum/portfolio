@@ -19,7 +19,7 @@ pnpm start        # serve the production build
 
 - `pnpm test` runs vitest over `lib/**/*.test.ts` and `components/**/*.test.tsx` (there are no component tests today). There is no ESLint config. `pnpm lint` runs `next lint`, which Next 16 removed (it fails with "Invalid project directory ... /lint"); rely on `pnpm type-check`, `pnpm test` and `pnpm build`.
 - `pnpm build` is the real validation: content is Zod-validated at module load, so a malformed JSON/profile file fails the build.
-- `scripts/render-resume.mjs` runs before `dev` and `build` and writes `public/resume-pages/` and `lib/generated/resume.json` 
+- `scripts/render-resume.mjs` runs before `dev` and `build` and writes `public/resume.pdf` and `public/resume-pages/` (both gitignored) from `content/resume.json`.
 
 ## Architecture
 
