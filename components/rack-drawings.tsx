@@ -160,15 +160,45 @@ export function Sheet() {
   );
 }
 
+// Two columns of puffs, each a cell wide and two tall. --i is a puff's place
+// in its column's cycle, in steps of a quarter of it.
+const PUFFS: { x: number; start: number }[] = [
+  { x: 4, start: 0 },
+  { x: 7, start: 1.4 },
+];
+const PUFFS_PER_COLUMN = 4;
+
 export function Mug() {
   return (
     <Art viewBox="0 0 14 16" className="rk-mug">
+      {/* The picture when nothing moves; the puffs below replace it. */}
+      <g className="st-still">
+        <Pixels
+          rects={[
+            ['p-pl', 4, 0, 1, 2],
+            ['p-pl', 5, 2, 1, 2],
+            ['p-pl', 8, 1, 1, 2],
+            ['p-pl', 7, 3, 1, 2],
+          ]}
+        />
+      </g>
+      <g className="st">
+        {PUFFS.flatMap(({ x, start }) =>
+          range(PUFFS_PER_COLUMN).map((i) => (
+            <rect
+              key={`${x}-${i}`}
+              className="p-pl pf"
+              style={{ '--i': start + i } as React.CSSProperties}
+              x={x}
+              y={4}
+              width={1}
+              height={2}
+            />
+          ))
+        )}
+      </g>
       <Pixels
         rects={[
-          ['p-pl', 4, 0, 1, 2],
-          ['p-pl', 5, 2, 1, 2],
-          ['p-pl', 8, 1, 1, 2],
-          ['p-pl', 7, 3, 1, 2],
           ['p-acc', 1, 6, 10, 10],
           ['p-dk', 2, 6, 8, 1],
           ['p-acc', 11, 8, 3, 1],

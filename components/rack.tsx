@@ -1,4 +1,4 @@
-import { SittingDog, SleepingDog } from '@/components/dog-drawings';
+import { MovingDog, SittingDog, SleepingDog } from '@/components/dog-drawings';
 import {
   Mug,
   PatchPanel,
@@ -61,7 +61,7 @@ export function Rack() {
         <div className="rk-left">
           <div className="rk-top">
             <Sheet />
-            <SleepingDog className="rk-nap" />
+            <MovingDog className="rk-nap" />
             <Mug />
           </div>
           <div className="rk-case">
@@ -155,7 +155,7 @@ export function Rack() {
         </div>
 
         <div className="rk-bed">
-          <SleepingDog className="rk-sleep" />
+          <MovingDog className="rk-sleep" />
         </div>
       </div>
     </main>
