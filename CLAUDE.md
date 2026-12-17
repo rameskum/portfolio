@@ -19,11 +19,11 @@ pnpm start        # serve the production build
 
 - `pnpm test` runs vitest over `lib/**/*.test.ts` and `components/**/*.test.tsx` (there are no component tests today). There is no ESLint config. `pnpm lint` runs `next lint`, which Next 16 removed (it fails with "Invalid project directory ... /lint"); rely on `pnpm type-check`, `pnpm test` and `pnpm build`.
 - `pnpm build` is the real validation: content is Zod-validated at module load, so a malformed JSON/profile file fails the build.
-- `scripts/render-resume.mjs` runs before `dev` and `build` and writes `public/resume-pages/` (gitignored) from `public/resume.pdf`.
+- `scripts/render-resume.mjs` runs before `dev` and `build` and writes `public/resume-pages/` and `lib/generated/resume.json` (both gitignored) from `public/resume.pdf`.
 
 ## Architecture
 
-Single-screen site. `app/page.tsx` is `force-static` and renders `components/rack.tsx`: a drawn homelab rack with units for About, the resume, each project and the dog. From 1100px wide a closed page also shows a window and the sleeping dog beside the rack, and the root font size grows with the screen. The only other route is `app/resume` (PDF viewer for `public/resume.pdf`). The homepage works without client JavaScript: each unit is a `<details>` sharing `name="rack"`, and each panel's `id` sits inside its `<details>` so the browser opens it from a fragment such as `/#tallynest`. Avoid `'use client'` and client-side hooks there. The one inline script, in `components/light-switch.tsx`, remembers the light switch; the switch itself is CSS.
+Single-screen site. `app/page.tsx` is `force-static` and renders `components/rack.tsx`: a drawn homelab rack with units for About, the resume, each project and the dog. From 1100px wide a closed page also shows a window and the sleeping dog beside the rack, and the root font size grows with the screen. The only other route is `app/resume` (the resume as static text, then a PDF viewer and download for `public/resume.pdf`). The homepage works without client JavaScript: each unit is a `<details>` sharing `name="rack"`, and each panel's `id` sits inside its `<details>` so the browser opens it from a fragment such as `/#tallynest`. Avoid `'use client'` and client-side hooks there. The one inline script, in `components/light-switch.tsx`, remembers the light switch; the switch itself is CSS.
 
 The open panel and its `[x]` close control are absolutely placed against `.rk-page` (`app/globals.css`), so no element between it and them may be positioned or transformed. The `[x]` is part of the `<summary>`, which is why it closes without script.
 
@@ -39,13 +39,13 @@ Copy lives in `content/` and is validated by Zod schemas in `lib/schemas.ts`:
 
 ### Resume
 
-`public/resume.pdf` is the only place the resume is written. Phones do not display an embedded PDF, so `scripts/render-resume.mjs` turns its pages into pictures and `lib/resume.ts` reads them at build time.
+`public/resume.pdf` is the only place the resume is written. Phones do not display an embedded PDF, so `scripts/render-resume.mjs` turns its pages into pictures. It also reads the tagged PDF's headings, paragraphs and lists (`scripts/resume-text.mjs`, using the pdfjs that pdf-to-img installs) into `lib/generated/resume.json`, leaving out the contact line and failing the build if a phone number gets through. `lib/resume.ts` reads the pictures and `resumeText()` at build time; `/resume` renders the text as HTML above the PDF viewer.
 
 `/writing` and `/writing/*` are 301-redirected to the blog in `next.config.ts`.
 
 ### SEO
 
-Next.js merges `openGraph`/`twitter` metadata shallowly, so a route that declares only part of the block loses the rest. Every route therefore builds its metadata with `pageMetadata({ path, title, description })` from `lib/seo.ts`, which always returns the complete canonical, Open Graph, and Twitter blocks. The root layout only sets `metadataBase`, the title default/template, and the description. `SITE_URL` and the Person JSON-LD (`personJsonLd()`) also live in `lib/seo.ts`; the name and job title come from `profile`. `app/sitemap.ts` lists only `/` and `/resume`.
+Next.js merges `openGraph`/`twitter` metadata shallowly, so a route that declares only part of the block loses the rest. Every route therefore builds its metadata with `pageMetadata({ path, title, description })` from `lib/seo.ts`, which always returns the complete canonical, Open Graph, and Twitter blocks. The root layout only sets `metadataBase`, the title default/template, the description and the icons. `SITE_URL` and the homepage's ProfilePage JSON-LD (`profilePageJsonLd()`, wrapping the Person from `personJsonLd()` with `sameAs` from the GitHub, LinkedIn and blog socials) also live in `lib/seo.ts`; the name and job title come from `profile`. `app/sitemap.ts` lists only `/` and `/resume`.
 
 ### Deployment
 

@@ -30,3 +30,5 @@ yarn-error.log*
 
 # Rendered from public/resume.pdf by scripts/render-resume.mjs
 /public/resume-pages/
+# Resume text read from public/resume.pdf by the same script
+/lib/generated/

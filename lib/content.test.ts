@@ -18,7 +18,7 @@ const project = (over: Record<string, unknown>) => ({
 });
 
 const base = {
-  site: { hint: 'H', resumeLabel: 'R', downloadLabel: 'D', resumePath: '/r.pdf' },
+  site: { hint: 'H', resumeLabel: 'R', downloadLabel: 'D', textLabel: 'T', resumePath: '/r.pdf' },
   socials: [],
   projects: [],
   about: { label: 'A', fact: 'F', place: 'P', lead: 'L', groups: [] },

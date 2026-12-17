@@ -491,6 +491,9 @@ html:has(.rk) {
 .rk-dl .rk-go {
   margin-top: 0;
 }
+.rk-dl .rk-text-link {
+  margin-left: 1.25rem;
+}
 .rk-pb > * {
   flex-shrink: 0;
 }
