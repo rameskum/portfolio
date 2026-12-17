@@ -67,6 +67,20 @@ export default function ResumePage() {
               })}
             </section>
           ))}
+
+          <section className="mt-12">
+            <h2 className="text-xl font-semibold mb-3">PDF version</h2>
+            <div className="border border-border bg-card rounded-sm overflow-hidden">
+              <iframe
+                src={site.resumePath}
+                className="w-full h-[calc(100vh-12rem)] min-h-[800px]"
+                title="Resume PDF"
+              />
+            </div>
+            <p className="mt-3 text-sm text-muted-foreground">
+              The PDF may not display on a phone. Use Download PDF above to open it.
+            </p>
+          </section>
         </main>
       </div>
     </div>
