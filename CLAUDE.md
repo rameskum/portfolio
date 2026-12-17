@@ -32,7 +32,7 @@ The open panel and its `[x]` close control are absolutely placed against `.rk-pa
 Copy lives in `content/` and is validated by Zod schemas in `lib/schemas.ts`:
 
 - `lib/content.ts` parses `content/{site,socials,projects,about,dog,resume}.json` at module load and exports `site`, `socials`, `projects`, `about`, `dog` and `resume`. Components read content only through these exports. Parsing lives in `buildContent(raw)` so tests can feed it fixtures.
-- Every list item carries `id`, `enabled`, `order`. `enabled` is the only visibility switch; exports are already enabled-and-sorted. A project's `id` is also its address on the homepage.
+- Every socials and projects item carries `id`, `enabled`, `order`. `enabled` is the visibility switch for those; exports are already enabled-and-sorted. The resume lists have no switch (and the PDF's contact links ignore it): removing a job from the resume means deleting it from `content/resume.json`. A project's `id` is also its address on the homepage.
 - `drawing` must be a key from `lib/drawings.ts`; `components/rack-drawings.tsx` draws every key (an exhaustive `Record`, so a missing drawing is a type error). The dog is drawn in `components/dog-drawings.tsx`.
 - `lib/profile.ts` parses the flat `key: value` frontmatter of `content/profile.md` with a strict parser and `fs`; the markdown body is not read. It is server-only, so never import it from a client component.
 - Adding a field means updating the Zod schema and the JSON together.

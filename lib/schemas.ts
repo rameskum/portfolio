@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import { DRAWING_KEYS } from './drawings';
 
-// Every list item is either visible or hidden (`enabled`) and ordered by
-// `order`. This is the only visibility switch.
+// Every socials and projects item is either visible or hidden (`enabled`) and
+// ordered by `order`. The resume lists have no such switch.
 export const ContentFlagsSchema = z.object({
   id: z.string(),
   enabled: z.boolean(),
