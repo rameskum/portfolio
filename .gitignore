@@ -28,7 +28,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 
-# Rendered from public/resume.pdf by scripts/render-resume.mjs
+# Rendered from the resume PDF by scripts/render-resume.mjs
 /public/resume-pages/
-# Resume text read from public/resume.pdf by the same script
-/lib/generated/
+# The resume PDF, drawn from content/resume.json by the same script
+/public/resume.pdf

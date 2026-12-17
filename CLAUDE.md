@@ -19,11 +19,11 @@ pnpm start        # serve the production build
 
 - `pnpm test` runs vitest over `lib/**/*.test.ts` and `components/**/*.test.tsx` (there are no component tests today). There is no ESLint config. `pnpm lint` runs `next lint`, which Next 16 removed (it fails with "Invalid project directory ... /lint"); rely on `pnpm type-check`, `pnpm test` and `pnpm build`.
 - `pnpm build` is the real validation: content is Zod-validated at module load, so a malformed JSON/profile file fails the build.
-- `scripts/render-resume.mjs` runs before `dev` and `build` and writes `public/resume-pages/` and `lib/generated/resume.json` (both gitignored) from `public/resume.pdf`.
+- `scripts/render-resume.mjs` runs before `dev` and `build` and writes `public/resume.pdf` and `public/resume-pages/` (both gitignored) from `content/resume.json`.
 
 ## Architecture
 
-Single-screen site. `app/page.tsx` is `force-static` and renders `components/rack.tsx`: a drawn homelab rack with units for About, the resume, each project and the dog. From 1100px wide a closed page also shows a window and the sleeping dog beside the rack, and the root font size grows with the screen. The only other route is `app/resume` (the resume as static text, then a PDF viewer and download for `public/resume.pdf`). The homepage works without client JavaScript: each unit is a `<details>` sharing `name="rack"`, and each panel's `id` sits inside its `<details>` so the browser opens it from a fragment such as `/#tallynest`. Avoid `'use client'` and client-side hooks there. The one inline script, in `components/light-switch.tsx`, remembers the light switch; the switch itself is CSS.
+Single-screen site. `app/page.tsx` is `force-static` and renders `components/rack.tsx`: a drawn homelab rack with units for About, the resume, each project and the dog. From 1100px wide a closed page also shows a window and the sleeping dog beside the rack, and the root font size grows with the screen. The only other route is `app/resume` (the resume as static text, then a PDF viewer and download for the generated `public/resume.pdf`). The homepage works without client JavaScript: each unit is a `<details>` sharing `name="rack"`, and each panel's `id` sits inside its `<details>` so the browser opens it from a fragment such as `/#tallynest`. Avoid `'use client'` and client-side hooks there. The one inline script, in `components/light-switch.tsx`, remembers the light switch; the switch itself is CSS.
 
 The open panel and its `[x]` close control are absolutely placed against `.rk-page` (`app/globals.css`), so no element between it and them may be positioned or transformed. The `[x]` is part of the `<summary>`, which is why it closes without script.
 
@@ -31,15 +31,15 @@ The open panel and its `[x]` close control are absolutely placed against `.rk-pa
 
 Copy lives in `content/` and is validated by Zod schemas in `lib/schemas.ts`:
 
-- `lib/content.ts` parses `content/{site,socials,projects,about,dog}.json` at module load and exports `site`, `socials`, `projects`, `about` and `dog`. Components read content only through these exports. Parsing lives in `buildContent(raw)` so tests can feed it fixtures.
-- Every list item carries `id`, `enabled`, `order`. `enabled` is the only visibility switch; exports are already enabled-and-sorted. A project's `id` is also its address on the homepage.
+- `lib/content.ts` parses `content/{site,socials,projects,about,dog,resume}.json` at module load and exports `site`, `socials`, `projects`, `about`, `dog` and `resume`. Components read content only through these exports. Parsing lives in `buildContent(raw)` so tests can feed it fixtures.
+- Every socials and projects item carries `id`, `enabled`, `order`. `enabled` is the visibility switch for those; exports are already enabled-and-sorted. The resume lists have no switch (and the PDF's contact links ignore it): removing a job from the resume means deleting it from `content/resume.json`. A project's `id` is also its address on the homepage.
 - `drawing` must be a key from `lib/drawings.ts`; `components/rack-drawings.tsx` draws every key (an exhaustive `Record`, so a missing drawing is a type error). The dog is drawn in `components/dog-drawings.tsx`.
 - `lib/profile.ts` parses the flat `key: value` frontmatter of `content/profile.md` with a strict parser and `fs`; the markdown body is not read. It is server-only, so never import it from a client component.
 - Adding a field means updating the Zod schema and the JSON together.
 
 ### Resume
 
-`public/resume.pdf` is the only place the resume is written. Phones do not display an embedded PDF, so `scripts/render-resume.mjs` turns its pages into pictures. It also reads the tagged PDF's headings, paragraphs and lists (`scripts/resume-text.mjs`, using the pdfjs that pdf-to-img installs) into `lib/generated/resume.json`, leaving out the contact line and failing the build if a phone number gets through. `lib/resume.ts` reads the pictures and `resumeText()` at build time; `/resume` renders the text as HTML above the PDF viewer.
+`content/resume.json` is the only place the resume is written; name, headline, email and links come from `content/profile.md` and `content/socials.json`. `scripts/render-resume.mjs` (run before `dev` and `build`) compiles `scripts/resume.typ` with the Typst npm compiler (fonts and icons in `assets/`) into `public/resume.pdf`, which is gitignored, then turns its pages into pictures for phones, which do not display an embedded PDF. `lib/content.ts` validates the JSON with `ResumeSchema` and exports `resume`, and `lib/resume.ts`'s `resumeText()` builds the HTML blocks for `/resume` straight from it, leaving out the phone number and email (the PDF keeps both as links; `lib/resume.test.ts` guards this and the summary stating the years in `profile.md`).
 
 `/writing` and `/writing/*` are 301-redirected to the blog in `next.config.ts`.
 

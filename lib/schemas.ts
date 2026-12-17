@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import { DRAWING_KEYS } from './drawings';
 
-// Every list item is either visible or hidden (`enabled`) and ordered by
-// `order`. This is the only visibility switch.
+// Every socials and projects item is either visible or hidden (`enabled`) and
+// ordered by `order`. The resume lists have no such switch.
 export const ContentFlagsSchema = z.object({
   id: z.string(),
   enabled: z.boolean(),
@@ -65,5 +65,38 @@ export const DogSchema = z.object({
   caption: z.string(),
 });
 
+export const ResumeSchema = z.object({
+  location: z.string().min(1),
+  phone: z.string().min(1),
+  summary: z.string().min(1),
+  skills: z.array(z.object({ label: z.string().min(1), details: z.string().min(1) })).min(1),
+  experience: z.array(
+    z.object({
+      title: z.string().min(1),
+      org: z.string().min(1),
+      place: z.string().min(1),
+      dates: z.string().min(1),
+      points: z.array(z.string().min(1)).min(1),
+    }),
+  ).min(1),
+  projects: z.array(
+    z.object({
+      title: z.string().min(1),
+      dates: z.string().min(1),
+      stack: z.string().min(1),
+      points: z.array(z.string().min(1)).min(1),
+    }),
+  ).min(1),
+  education: z.array(
+    z.object({
+      school: z.string().min(1),
+      degree: z.string().min(1),
+      place: z.string().min(1),
+      dates: z.string().min(1),
+    }),
+  ).min(1),
+});
+
+export type Resume = z.infer<typeof ResumeSchema>;
 export type Profile = z.infer<typeof ProfileSchema>;
 export type Project = z.infer<typeof ProjectSchema>;
