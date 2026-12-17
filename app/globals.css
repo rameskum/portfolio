@@ -521,7 +521,7 @@ html:has(.rk) {
 }
 /* The mug's steam and Joey move only while no unit is open, and only when the
    visitor has not asked for less motion. Every change is a whole cell, so the
-   steps are abrupt on purpose, like the drawing. --pace stretches every time. */
+   steps are abrupt on purpose, like the drawing. */
 .rk-mug,
 .rk-joey {
   overflow: visible;
@@ -536,9 +536,6 @@ html:has(.rk) {
   opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .rk:not(:has(details[open])) {
-    --pace: 1.5;
-  }
   .rk:not(:has(details[open])) .st-still {
     opacity: 0;
   }
@@ -547,20 +544,21 @@ html:has(.rk) {
   }
   .rk:not(:has(details[open])) .pf {
     opacity: 0;
-    animation: rk-steam calc(3.2s * var(--pace)) step-end infinite;
-    animation-delay: calc(-3.2s * var(--pace) * var(--i) / var(--n));
+    animation: rk-steam 4.8s step-end infinite;
+    animation-delay: calc(-1.2s * var(--i));
   }
   .rk:not(:has(details[open])) .j-breath {
-    animation: rk-second-half calc(3.6s * var(--pace)) steps(1) infinite;
+    animation: rk-second-half 5.4s steps(1) infinite;
   }
   .rk:not(:has(details[open])) .j-z {
-    animation: rk-z calc(3.6s * var(--pace)) step-end infinite;
+    animation: rk-z 5.4s step-end infinite;
   }
-  /* 12 seconds: 8 asleep, then half up, up and half up. The delay puts the
+  /* An 18 second loop: 12 asleep, then half up for 0.45, up for 5.1 and half
+     up for 0.45. He wakes 10.8 seconds into it, so the -8.8s delay puts the
      first wake-up 2 seconds after the page opens. */
   .rk:not(:has(details[open])) :is(.j-sleep, .j-half, .j-up) {
-    animation: rk-joey-sleep calc(12s * var(--pace)) steps(1) infinite;
-    animation-delay: calc(-5.2s * var(--pace));
+    animation: rk-joey-sleep 18s steps(1) infinite;
+    animation-delay: -8.8s;
   }
   .rk:not(:has(details[open])) .j-half {
     animation-name: rk-joey-half;
@@ -569,13 +567,13 @@ html:has(.rk) {
     animation-name: rk-joey-up;
   }
   .rk:not(:has(details[open])) .j-wag-a {
-    animation: rk-second-half calc(0.5s * var(--pace)) steps(1) infinite;
+    animation: rk-second-half 0.75s steps(1) infinite;
   }
   .rk:not(:has(details[open])) .j-wag-b {
-    animation: rk-first-half calc(0.5s * var(--pace)) steps(1) infinite;
+    animation: rk-first-half 0.75s steps(1) infinite;
   }
   .rk:not(:has(details[open])) .j-blink {
-    animation: rk-eye calc(2.6s * var(--pace)) steps(1) infinite;
+    animation: rk-eye 3.9s steps(1) infinite;
   }
 }
 @keyframes rk-steam {
