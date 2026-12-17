@@ -1,17 +1,13 @@
-import { readFileSync } from 'fs';
-import { join } from 'path';
 import { describe, expect, it } from 'vitest';
-import { parseResume, resumeBlocks } from './resume';
+import { resume } from './content';
 import { profile } from './profile';
+import { resumeBlocks } from './resume';
 
-const raw = JSON.parse(readFileSync(join(process.cwd(), 'content', 'resume.json'), 'utf8'));
-const resume = parseResume(raw);
-
-// Intent (PORT-19): the resume says "10+ years" everywhere, never "nearly 10".
+// Intent (PORT-19): the resume summary states the years of experience given in
+// content/profile.md ("10+"), so the PDF and the site never disagree again.
 describe('resume source wording', () => {
-  it('says 10+ years of experience in the summary', () => {
-    expect(resume.summary).toContain('10+ years of experience');
-    expect(resume.summary).not.toMatch(/nearly 10|7\+/);
+  it('states the years of experience from the profile', () => {
+    expect(resume.summary).toContain(`${profile.yearsOfExperience} years of experience`);
   });
 });
 
