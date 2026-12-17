@@ -59,7 +59,7 @@ importers:
         version: 7.0.2
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.8)(vite@8.3.5(@types/node@22.20.8)(jiti@2.7.0)(sass@1.91.0)(yaml@2.8.1))
+        version: 5.1.2(@types/node@22.20.8)(vite@8.3.8(@types/node@22.20.8)(jiti@2.7.0)(sass@1.91.0)(yaml@2.8.1))
 
 packages:
 
@@ -1470,8 +1470,8 @@ packages:
   vfile@6.0.3:
     resolution: {integrity: sha512-KzIbH/9tXat2u30jf+smMwFCsno4wHVdNmzFyL+T/L3UGqqk6JKfVqOFOZEpZSHADH1k40ab6NUIXZq422ov3Q==}
 
-  vite@8.3.5:
-    resolution: {integrity: sha512-z1YpjieJ9g0ebTmQpLBv/oq9E3F9EIlOe+7LahW8SrE3LTiG3udBRUXQOlYXP9b+IC2q2phHeVxj9xGlw34OEQ==}
+  vite@8.3.8:
+    resolution: {integrity: sha512-LzOn3h9rG/0vhLdXrV4yJ4QFA9eEoqCl+Yx+kGJd7aB9w6nfNgVHKSYwLPZUHrz4ZGa+t+kXjV9itvcHDLQouA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -2145,14 +2145,14 @@ snapshots:
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@vitest/mocker@5.1.2(vite@8.3.5(@types/node@22.20.8)(jiti@2.7.0)(sass@1.91.0)(yaml@2.8.1))':
+  '@vitest/mocker@5.1.2(vite@8.3.8(@types/node@22.20.8)(jiti@2.7.0)(sass@1.91.0)(yaml@2.8.1))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      vite: 8.3.5(@types/node@22.20.8)(jiti@2.7.0)(sass@1.91.0)(yaml@2.8.1)
+      vite: 8.3.8(@types/node@22.20.8)(jiti@2.7.0)(sass@1.91.0)(yaml@2.8.1)
 
   '@vitest/spy@5.1.2': {}
 
@@ -3011,7 +3011,7 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.3
 
-  vite@8.3.5(@types/node@22.20.8)(jiti@2.7.0)(sass@1.91.0)(yaml@2.8.1):
+  vite@8.3.8(@types/node@22.20.8)(jiti@2.7.0)(sass@1.91.0)(yaml@2.8.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -3025,10 +3025,10 @@ snapshots:
       sass: 1.91.0
       yaml: 2.8.1
 
-  vitest@5.1.2(@types/node@22.20.8)(vite@8.3.5(@types/node@22.20.8)(jiti@2.7.0)(sass@1.91.0)(yaml@2.8.1)):
+  vitest@5.1.2(@types/node@22.20.8)(vite@8.3.8(@types/node@22.20.8)(jiti@2.7.0)(sass@1.91.0)(yaml@2.8.1)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(vite@8.3.5(@types/node@22.20.8)(jiti@2.7.0)(sass@1.91.0)(yaml@2.8.1))
+      '@vitest/mocker': 5.1.2(vite@8.3.8(@types/node@22.20.8)(jiti@2.7.0)(sass@1.91.0)(yaml@2.8.1))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -3039,7 +3039,7 @@ snapshots:
       tinybench: 6.2.5
       tinyexec: 1.5.1
       tinyglobby: 0.2.17
-      vite: 8.3.5(@types/node@22.20.8)(jiti@2.7.0)(sass@1.91.0)(yaml@2.8.1)
+      vite: 8.3.8(@types/node@22.20.8)(jiti@2.7.0)(sass@1.91.0)(yaml@2.8.1)
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 22.20.8
