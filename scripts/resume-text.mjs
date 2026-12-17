@@ -16,7 +16,7 @@ async function loadPdfjs() {
 
 // A line that ends in a hyphen or slash continues on the next line without a
 // space ("end-" "user", "OAuth2/" "OIDC").
-function joinLines(lines) {
+export function joinLines(lines) {
   let out = '';
   for (const raw of lines) {
     const line = raw.replace(/\s+/g, ' ').trim();
@@ -76,9 +76,9 @@ function blocksOf(node, byId, out) {
       return;
     case 'P':
     case 'Span': {
-      // The contact line holds the phone number and email links; the page
-      // leaves it out.
-      if (hasRole(node, 'Link')) return;
+      // The contact line, the linked paragraph before the first section, holds
+      // the phone number and email; the page leaves it out.
+      if (hasRole(node, 'Link') && !out.some((block) => block.type === 'h2')) return;
       const [first, ...rest] = node.children ?? [];
       // "Label: value" lines open with a Span holding the label.
       if (node.role === 'P' && first?.role === 'Span' && rest.length > 0) {

@@ -46,6 +46,9 @@ describe('site identity', () => {
         name: profile.name,
         url: SITE_URL,
         jobTitle: profile.jobTitle,
+        description: expect.stringContaining(
+          'Senior Backend & Data Engineer | Java, Data Platforms & Cloud Modernization.',
+        ),
         sameAs: [
           'https://github.com/rameskum',
           'https://linkedin.com/in/rameskum',
