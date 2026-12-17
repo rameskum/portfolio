@@ -2,7 +2,7 @@
 
 Personal portfolio site for Ramesh Kumar, senior backend & data engineer. Live at [rameskum.com](https://rameskum.com).
 
-A one-screen homepage drawn as a room with a homelab rack and a sleeping dog: each unit opens a page about me, a project, the resume or the dog. A `/resume` page views and downloads the PDF.
+A one-screen homepage drawn as a room with a homelab rack and a sleeping dog: each unit opens a page about me, a project, the resume or the dog. A `/resume` page shows the resume as text, generated from the PDF, with a PDF download.
 
 ## Tech Stack
 
@@ -27,12 +27,12 @@ Edit files, not React:
 - `content/about.json`, `content/dog.json` — the About and dog units
 - `content/socials.json` — the links under the name
 - `content/site.json` — the hint, labels and resume path
-- `public/resume.pdf` — the resume. It is written only here: replace the file and the next build redraws the pages on the homepage
+- `public/resume.pdf` — the resume. It is written only here: replace the file and the next build redraws the pages on the homepage and rewrites the text on `/resume`
 
 ## Routes
 
 - `/` — the rack
-- `/resume` — PDF viewer and download
+- `/resume` — the resume as text read from the PDF, and a PDF download
 - `/writing`, `/writing/*` — 301 redirect to `blogs.rameskum.com`
 
 ## Development

@@ -2,5 +2,6 @@
   "hint": "Pick a unit to open it.",
   "resumeLabel": "RESUME",
   "downloadLabel": "Download PDF",
+  "textLabel": "Read as text",
   "resumePath": "/resume.pdf"
 }

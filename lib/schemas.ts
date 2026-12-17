@@ -13,6 +13,7 @@ export const SiteSchema = z.object({
   hint: z.string(),
   resumeLabel: z.string(),
   downloadLabel: z.string(),
+  textLabel: z.string(),
   resumePath: z.string(),
 });
 
