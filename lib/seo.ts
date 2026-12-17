@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { socials } from './content';
 import { profile } from './profile';
 
 // Shared SEO building blocks. Next.js merges metadata shallowly at the
@@ -58,14 +59,17 @@ export function pageMetadata({
   };
 }
 
+// Profiles that separate this person from others with the same name.
+const SAME_AS_IDS = ['github', 'linkedin', 'blog'];
+
 export function personJsonLd() {
   return {
-    '@context': 'https://schema.org',
     '@type': 'Person',
     name: profile.name,
     url: SITE_URL,
     jobTitle: profile.jobTitle,
     description: `${profile.headline}. ${profile.metaDescription}`,
+    sameAs: socials.filter((link) => SAME_AS_IDS.includes(link.id)).map((link) => link.href),
     knowsAbout: [
       'Java',
       'Spring Boot',
@@ -76,5 +80,16 @@ export function personJsonLd() {
       'Apache Iceberg',
       'Data Engineering',
     ],
+  };
+}
+
+// The homepage is the person's profile page; Google reads the Person as its
+// main entity.
+export function profilePageJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: SITE_URL,
+    mainEntity: personJsonLd(),
   };
 }

@@ -3,7 +3,7 @@ name: Ramesh Kumar
 headline: Senior Backend & Data Engineer | Java, Data Platforms & Cloud Modernization
 jobTitle: Senior Backend & Data Engineer
 yearsOfExperience: "10+"
-metaDescription: Backend engineer with 10+ years across telecom and financial systems. I turn complex operational workflows into reliable Java services, automation, and clear interfaces.
+metaDescription: Senior Backend & Data Engineer, TORONTO · CA. 10+ years building Java services and data platforms across telecom and financial systems.
 ---
 
 Senior backend and data engineer with 10+ years of experience building Java and

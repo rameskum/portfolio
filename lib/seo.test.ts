@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pageMetadata, personJsonLd, SITE_URL } from './seo';
+import { pageMetadata, profilePageJsonLd, SITE_URL } from './seo';
 import { profile } from './profile';
 
 describe('pageMetadata', () => {
@@ -37,12 +37,24 @@ describe('site identity', () => {
     expect(SITE_URL).toMatch(/^https:\/\/[^/]+$/);
   });
 
-  it('builds the Person JSON-LD from the profile', () => {
-    expect(personJsonLd()).toMatchObject({
-      '@type': 'Person',
-      name: profile.name,
-      url: SITE_URL,
-      jobTitle: profile.jobTitle,
+  it('builds a ProfilePage whose main entity is the Person, linked to GitHub, LinkedIn and the blog', () => {
+    expect(profilePageJsonLd()).toMatchObject({
+      '@context': 'https://schema.org',
+      '@type': 'ProfilePage',
+      mainEntity: {
+        '@type': 'Person',
+        name: profile.name,
+        url: SITE_URL,
+        jobTitle: profile.jobTitle,
+        description: expect.stringContaining(
+          'Senior Backend & Data Engineer | Java, Data Platforms & Cloud Modernization.',
+        ),
+        sameAs: [
+          'https://github.com/rameskum',
+          'https://linkedin.com/in/rameskum',
+          'https://blogs.rameskum.com',
+        ],
+      },
     });
   });
 });

@@ -91,6 +91,9 @@ export function Rack() {
                   <a className="rk-go" href={site.resumePath} download="Ramesh-Kumar-Resume.pdf">
                     {site.downloadLabel}
                   </a>
+                  <a className="rk-go rk-text-link" href="/resume">
+                    {site.textLabel}
+                  </a>
                 </p>
                 {pages.map((page, i) => (
                   <img

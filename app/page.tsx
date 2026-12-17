@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Rack } from '@/components/rack';
 import { profile } from '@/lib/profile';
-import { pageMetadata, personJsonLd } from '@/lib/seo';
+import { pageMetadata, profilePageJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   path: '/',
@@ -17,7 +17,7 @@ export default function Home() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd()) }}
       />
       <Rack />
     </>
