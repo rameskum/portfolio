@@ -2,14 +2,14 @@
 
 Personal portfolio site for Ramesh Kumar, senior backend & data engineer. Live at [rameskum.com](https://rameskum.com).
 
-A one-screen homepage drawn as a room with a homelab rack and a sleeping dog: each unit opens a page about me, a project, the resume or the dog. A `/resume` page shows the resume as text, generated from the PDF, with the PDF viewer and a download.
+A one-screen homepage drawn as a room with a homelab rack and a sleeping dog: each unit opens a page about me, a project, the resume or the dog. A `/resume` page shows the resume as text, with the PDF viewer and a download. Both come from `content/resume.json`.
 
 ## Tech Stack
 
 - **Next.js 16** (App Router) with TypeScript and **React 19**
 - **Tailwind CSS 4**, with the rack drawn in plain CSS and inline SVG
 - **Zod 4** for build-time validation of the content files
-- **pdf-to-img**, a build-only dependency that pictures the resume pages; its pdfjs also reads the resume text
+- **Typst** (`@myriaddreamin/typst-ts-node-compiler`) and **pdf-to-img**, build-only dependencies that draw the resume PDF and picture its pages
 
 ## Design
 
@@ -27,12 +27,12 @@ Edit files, not React:
 - `content/about.json`, `content/dog.json` — the About and dog units
 - `content/socials.json` — the links under the name
 - `content/site.json` — the hint, labels and resume path
-- `public/resume.pdf` — the resume. It is written only here: replace the file and the next build redraws the pages on the homepage and rewrites the text on `/resume`
+- `content/resume.json` — the resume, written only here. Name, headline and links come from `content/profile.md` and `content/socials.json`. The layout is `scripts/resume.typ`, with fonts and icons in `assets/`. Each build draws `public/resume.pdf` (not in Git), the homepage pictures and the text on `/resume`
 
 ## Routes
 
 - `/` — the rack
-- `/resume` — the resume as text read from the PDF, a PDF viewer and a download
+- `/resume` — the resume as text (no phone number or email), a PDF viewer and a download
 - `/writing`, `/writing/*` — 301 redirect to `blogs.rameskum.com`
 
 ## Development
