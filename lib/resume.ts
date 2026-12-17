@@ -35,8 +35,8 @@ export type ResumeBlock =
   | { type: 'p'; label?: string; text: string }
   | { type: 'list'; items: string[] };
 
-// The public page leaves out the phone number and email on purpose: only the
-// PDF carries them (as links), so a page scraper does not find them as text.
+// /resume leaves out the phone number and email on purpose, so the page text
+// does not hand them to a scraper.
 export function resumeBlocks(resume: Resume, name: string, headline: string): ResumeBlock[] {
   return [
     { type: 'h1', text: name },

@@ -1,6 +1,8 @@
 // Lays out content/resume.json as the resume PDF.
 #let r = json("/content/resume.json")
-#let profile(key) = read("/content/profile.md").match(regex("(?m)^" + key + ": (.*)$")).captures.first()
+// lib/profile.ts strips a surrounding pair of quotes from a value; so must this.
+#let unquote(v) = v.replace(regex("^\"(.*)\"$"), m => m.captures.first()).replace(regex("^'(.*)'$"), m => m.captures.first())
+#let profile(key) = unquote(read("/content/profile.md").match(regex("(?m)^" + key + ": (.*)$")).captures.first().trim())
 #let social(id) = json("/content/socials.json").find(s => s.id == id).href
 #let name = profile("name")
 #let blue = rgb(2, 64, 115)
