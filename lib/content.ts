@@ -3,7 +3,8 @@ import socialsData from '@/content/socials.json';
 import projectsData from '@/content/projects.json';
 import aboutData from '@/content/about.json';
 import dogData from '@/content/dog.json';
-import { SiteSchema, SocialSchema, ProjectSchema, AboutSchema, DogSchema } from './schemas';
+import resumeData from '@/content/resume.json';
+import { SiteSchema, SocialSchema, ProjectSchema, AboutSchema, DogSchema, ResumeSchema } from './schemas';
 import { z } from 'zod';
 
 export interface RawContent {
@@ -12,6 +13,7 @@ export interface RawContent {
   projects: unknown;
   about: unknown;
   dog: unknown;
+  resume: unknown;
 }
 
 // An item is visible when `enabled`, and visible items are shown in `order`.
@@ -31,14 +33,16 @@ export function buildContent(raw: RawContent) {
     projects: visible(z.array(ProjectSchema).parse(raw.projects)),
     about: AboutSchema.parse(raw.about),
     dog: DogSchema.parse(raw.dog),
+    resume: ResumeSchema.parse(raw.resume),
   };
 }
 
 // Validate content at module load (build time)
-export const { site, socials, projects, about, dog } = buildContent({
+export const { site, socials, projects, about, dog, resume } = buildContent({
   site: siteData,
   socials: socialsData,
   projects: projectsData,
   about: aboutData,
   dog: dogData,
+  resume: resumeData,
 });

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import resumeData from '@/content/resume.json';
 import { about, buildContent } from './content';
 
 const project = (over: Record<string, unknown>) => ({
@@ -23,6 +24,7 @@ const base = {
   projects: [],
   about: { label: 'A', fact: 'F', place: 'P', lead: 'L', groups: [] },
   dog: { label: 'D', name: 'N', kind: 'K', text: 'T', caption: 'C' },
+  resume: resumeData,
 };
 
 // Locked content rule in README.md: the location, wherever shown.

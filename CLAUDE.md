@@ -31,7 +31,7 @@ The open panel and its `[x]` close control are absolutely placed against `.rk-pa
 
 Copy lives in `content/` and is validated by Zod schemas in `lib/schemas.ts`:
 
-- `lib/content.ts` parses `content/{site,socials,projects,about,dog}.json` at module load and exports `site`, `socials`, `projects`, `about` and `dog`. Components read content only through these exports. Parsing lives in `buildContent(raw)` so tests can feed it fixtures.
+- `lib/content.ts` parses `content/{site,socials,projects,about,dog,resume}.json` at module load and exports `site`, `socials`, `projects`, `about`, `dog` and `resume`. Components read content only through these exports. Parsing lives in `buildContent(raw)` so tests can feed it fixtures.
 - Every list item carries `id`, `enabled`, `order`. `enabled` is the only visibility switch; exports are already enabled-and-sorted. A project's `id` is also its address on the homepage.
 - `drawing` must be a key from `lib/drawings.ts`; `components/rack-drawings.tsx` draws every key (an exhaustive `Record`, so a missing drawing is a type error). The dog is drawn in `components/dog-drawings.tsx`.
 - `lib/profile.ts` parses the flat `key: value` frontmatter of `content/profile.md` with a strict parser and `fs`; the markdown body is not read. It is server-only, so never import it from a client component.
@@ -39,7 +39,7 @@ Copy lives in `content/` and is validated by Zod schemas in `lib/schemas.ts`:
 
 ### Resume
 
-`content/resume.json` is the only place the resume is written; name, headline, email and links come from `content/profile.md` and `content/socials.json`. `scripts/render-resume.mjs` (run before `dev` and `build`) compiles `scripts/resume.typ` with the Typst npm compiler (fonts and icons in `assets/`) into `public/resume.pdf`, which is gitignored, then turns its pages into pictures for phones, which do not display an embedded PDF. `lib/resume.ts` validates the JSON with Zod and `resumeText()` builds the HTML blocks for `/resume` straight from it, leaving out the phone number and email (the PDF keeps both as links; `lib/resume.test.ts` guards this and the "10+ years" wording).
+`content/resume.json` is the only place the resume is written; name, headline, email and links come from `content/profile.md` and `content/socials.json`. `scripts/render-resume.mjs` (run before `dev` and `build`) compiles `scripts/resume.typ` with the Typst npm compiler (fonts and icons in `assets/`) into `public/resume.pdf`, which is gitignored, then turns its pages into pictures for phones, which do not display an embedded PDF. `lib/content.ts` validates the JSON with `ResumeSchema` and exports `resume`, and `lib/resume.ts`'s `resumeText()` builds the HTML blocks for `/resume` straight from it, leaving out the phone number and email (the PDF keeps both as links; `lib/resume.test.ts` guards this and the summary stating the years in `profile.md`).
 
 `/writing` and `/writing/*` are 301-redirected to the blog in `next.config.ts`.
 

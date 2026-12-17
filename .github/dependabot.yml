@@ -27,6 +27,9 @@ updates:
       # types should not jump ahead of the Node runtime (.nvmrc / engines) to the latest release.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # Draws the resume PDF: an update can move the layout, so it is bumped by hand after
+      # looking at the new PDF, never merged automatically.
+      - dependency-name: "@myriaddreamin/typst-ts-node-compiler"
 
   - package-ecosystem: "github-actions"
     directory: "/"

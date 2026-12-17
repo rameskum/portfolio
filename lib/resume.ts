@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
-import { z } from 'zod';
 import { profile } from './profile';
+import { resume as resumeData } from './content';
+import type { Resume } from './schemas';
 
 export interface ResumePage {
   src: string;
@@ -29,54 +30,17 @@ export function resumePages(): ResumePage[] {
   });
 }
 
-const resumeSchema = z.object({
-  location: z.string().min(1),
-  phone: z.string().min(1),
-  summary: z.string().min(1),
-  skills: z.array(z.object({ label: z.string().min(1), details: z.string().min(1) })).min(1),
-  experience: z.array(
-    z.object({
-      title: z.string().min(1),
-      org: z.string().min(1),
-      place: z.string().min(1),
-      dates: z.string().min(1),
-      points: z.array(z.string().min(1)).min(1),
-    }),
-  ).min(1),
-  projects: z.array(
-    z.object({
-      title: z.string().min(1),
-      dates: z.string().min(1),
-      stack: z.string().min(1),
-      points: z.array(z.string().min(1)).min(1),
-    }),
-  ).min(1),
-  education: z.array(
-    z.object({
-      school: z.string().min(1),
-      degree: z.string().min(1),
-      place: z.string().min(1),
-      dates: z.string().min(1),
-    }),
-  ).min(1),
-});
-export type ResumeData = z.infer<typeof resumeSchema>;
-
 export type ResumeBlock =
   | { type: 'h1' | 'h2' | 'h3'; text: string }
   | { type: 'p'; label?: string; text: string }
   | { type: 'list'; items: string[] };
 
-export function parseResume(raw: unknown): ResumeData {
-  return resumeSchema.parse(raw);
-}
-
 // The public page leaves out the phone number and email on purpose: only the
 // PDF carries them (as links), so a page scraper does not find them as text.
-export function resumeBlocks(resume: ResumeData, name: string, headline: string): ResumeBlock[] {
+export function resumeBlocks(resume: Resume, name: string, headline: string): ResumeBlock[] {
   return [
     { type: 'h1', text: name },
-    { type: 'p', text: `${headline} · ${resume.location}` },
+    { type: 'p', text: headline },
     { type: 'h2', text: 'Summary' },
     { type: 'p', text: resume.summary },
     { type: 'h2', text: 'Skills' },
@@ -90,7 +54,8 @@ export function resumeBlocks(resume: ResumeData, name: string, headline: string)
     { type: 'h2', text: 'Infrastructure and Personal Projects' },
     ...resume.projects.flatMap((p): ResumeBlock[] => [
       { type: 'h3', text: p.title },
-      { type: 'p', text: `${p.dates} · ${p.stack}` },
+      { type: 'p', text: p.dates },
+      { type: 'p', text: p.stack },
       { type: 'list', items: p.points },
     ]),
     { type: 'h2', text: 'Education' },
@@ -104,6 +69,5 @@ export function resumeBlocks(resume: ResumeData, name: string, headline: string)
 // Server-only. content/resume.json is the one place the resume is written; the
 // PDF and the homepage pictures are drawn from it by scripts/render-resume.mjs.
 export function resumeText(): ResumeBlock[] {
-  const raw = JSON.parse(readFileSync(join(process.cwd(), 'content', 'resume.json'), 'utf8'));
-  return resumeBlocks(parseResume(raw), profile.name, profile.headline);
+  return resumeBlocks(resumeData, profile.name, profile.headline);
 }
