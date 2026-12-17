@@ -49,7 +49,11 @@
   [headers.values]
     Cache-Control = "public, max-age=604800, must-revalidate"
 
+# Every build redraws the resume under this same address, so no cache may keep
+# a copy. A shorter max-age is not enough: Cloudflare sits in front of Netlify
+# and raises a max-age below its Browser Cache TTL (4 hours). It leaves
+# private, no-store responses alone.
 [[headers]]
   for = "/resume.pdf"
   [headers.values]
-    Cache-Control = "public, max-age=86400, must-revalidate"
+    Cache-Control = "private, no-cache, no-store, max-age=0, must-revalidate"
