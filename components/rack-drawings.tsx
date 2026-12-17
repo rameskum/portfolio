@@ -160,8 +160,8 @@ export function Sheet() {
   );
 }
 
-// Two columns of puffs, each a cell wide and two tall. --i is a puff's place in
-// its column's cycle and --n the number in it, so they are spread evenly.
+// Two columns of puffs, each a cell wide and two tall. --i is a puff's place
+// in its column's cycle, in steps of a quarter of it.
 const PUFFS: { x: number; start: number }[] = [
   { x: 4, start: 0 },
   { x: 7, start: 1.4 },
@@ -171,7 +171,7 @@ const PUFFS_PER_COLUMN = 4;
 export function Mug() {
   return (
     <Art viewBox="0 0 14 16" className="rk-mug">
-      {/* Today's four marks: the picture when nothing moves. */}
+      {/* The picture when nothing moves; the puffs below replace it. */}
       <g className="st-still">
         <Pixels
           rects={[
@@ -188,7 +188,7 @@ export function Mug() {
             <rect
               key={`${x}-${i}`}
               className="p-pl pf"
-              style={{ '--i': start + i, '--n': PUFFS_PER_COLUMN } as React.CSSProperties}
+              style={{ '--i': start + i } as React.CSSProperties}
               x={x}
               y={4}
               width={1}

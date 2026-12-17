@@ -87,19 +87,6 @@ const BREATH: Pose = [[
   '..G.....................',
 ], 0, 0];
 
-// Today's sleeping dog with the tail split off, so the tail can move apart.
-const SLEEPING_BODY: Pose = [[
-  '...............FFF......',
-  '......GGGGGGGGFFFGG.....',
-  '....GGGGGGGGGGFFFGGG....',
-  '...GGGGGGGGGGGFFGGGGG...',
-  '..GGGGGGGGGGGGFGNNGGCCNN',
-  '.GGGGGGGGGGGGFFGGCCCCCCN',
-  '.GGGFFFGGGGGGGGCCCCCCC..',
-  '....GGGGGGGGCCCC........',
-  '...GGGGGGCCCCCCCC.......',
-], 0, 0];
-
 const HALF: Pose = [[
   '...............FFF......',
   '..............FFFGG.....',
@@ -158,7 +145,7 @@ export function MovingDog({ className }: { className: string }) {
       aria-hidden="true"
     >
       <g className="j-sleep">
-        {paths(SLEEPING_BODY, TAIL_DOWN)}
+        {paths([SLEEPING, 0, 0])}
         <g className="j-breath">{paths(BREATH)}</g>
         <path className="p-pl j-z" d="M0 0h4v1h-1v1h-1v1h2v1h-4v-1h1v-1h1v-1h-2z" />
       </g>
