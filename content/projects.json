@@ -39,11 +39,11 @@
     "drawing": "dots",
     "fact": "Public code",
     "name": "Dotfiles",
-    "kind": "Reproducible Ubuntu setup",
+    "kind": "Linux and macOS setup",
     "years": "2026–now",
-    "text": "One command sets up the same Ubuntu machine every time.",
-    "flow": ["One command", "Same machine"],
-    "stack": "Nix, Home Manager",
+    "text": "One command sets up the same shell and tools on Linux and macOS.",
+    "flow": ["One command", "Same setup"],
+    "stack": "chezmoi, mise, nvm, SDKMAN",
     "link": {
       "label": "View the code",
       "href": "https://github.com/rameskum/dotfiles"
