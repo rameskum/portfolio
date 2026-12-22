@@ -4,7 +4,7 @@
   "private": true,
   "packageManager": "pnpm@9.11.0",
   "engines": {
-    "node": ">=20.0.0 <21.0.0"
+    "node": ">=24.0.0 <25.0.0"
   },
   "scripts": {
     "dev": "node scripts/render-resume.mjs && next dev",
