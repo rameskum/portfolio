@@ -5,6 +5,7 @@
   "lead": "I build Java services and data platforms, with 10+ years across telecom and financial systems. I like turning fiddly operational work into something reliable.",
   "groups": [
     { "title": "At work", "text": "Java, Spring Boot, Kafka, Spark, Databricks, Azure, AWS" },
-    { "title": "At home", "text": "A homelab, a few side projects, and Joey." }
+    { "title": "At home", "text": "A homelab, a few side projects, and Joey." },
+    { "title": "Results", "text": "File upload 20→2 min · feed onboarding weeks→days · −25% overhead" }
   ]
 }
