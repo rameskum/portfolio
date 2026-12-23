@@ -85,9 +85,9 @@
     {
       "title": "Home Lab Platform",
       "dates": "2021 – present",
-      "stack": "Proxmox VE, Docker Compose, Ansible, OpenTofu, Traefik, GitHub Actions, Networking, TLS/SSL",
+      "stack": "Proxmox VE, Unraid, Docker Compose, Ansible, OpenTofu, Traefik, GitHub Actions, Networking, TLS/SSL",
       "points": [
-        "Design and operate a self-hosted platform on Proxmox, deployed by GitHub Actions with Docker Compose, Ansible, and OpenTofu, with redundant storage, network segmentation, Traefik reverse-proxy routing, secure external access, and automated TLS certificate management."
+        "Design and operate a self-hosted platform on Proxmox and Unraid, deployed by GitHub Actions with Docker Compose, Ansible, and OpenTofu, with redundant storage, network segmentation, Traefik reverse-proxy routing, secure external access, and automated TLS certificate management."
       ]
     }
   ],
