@@ -6,7 +6,7 @@ Personal portfolio for Ramesh Kumar (rameskum.com): Next.js 16 App Router, React
 
 ## Commands
 
-Package manager is pnpm (pinned `9.11.0`); Node 20 (`.nvmrc`, `engines` is `>=20 <21`).
+Package manager is pnpm (pinned `9.11.0`); Node 24 (`.nvmrc`, `engines` is `>=24 <25`).
 
 ```bash
 pnpm install
