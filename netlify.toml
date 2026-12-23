@@ -6,7 +6,7 @@
   package = "@netlify/plugin-nextjs"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "24"
 
 # Redirect www to the apex domain for a single canonical host.
 # Note: requires a DNS record pointing www.rameskum.com at Netlify first.
