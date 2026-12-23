@@ -11,7 +11,7 @@
     "years": "2021–now",
     "text": "Eight hosts described in one repository. A change is checked, then GitHub Actions deploys it with Docker Compose, Ansible and OpenTofu.",
     "flow": ["Change", "Checks", "Deploy", "8 hosts"],
-    "stack": "Proxmox, Docker, Ansible, OpenTofu, Traefik, GitHub Actions"
+    "stack": "Proxmox, Unraid, Docker, Ansible, OpenTofu, Traefik, GitHub Actions"
   },
   {
     "id": "tallynest",
