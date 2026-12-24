@@ -49,18 +49,18 @@ export default function ResumePage() {
             })}
           </div>
 
-          <section className="mt-12">
+          {/* Phones and tablets do not show an embedded PDF properly, so the
+              viewer is for desktop widths. Lazy, so a hidden one is not fetched. */}
+          <section className="mt-12 hidden min-[1100px]:block">
             <h2 className="text-xl font-semibold mb-3">PDF version</h2>
             <div className="border border-border bg-card rounded-sm overflow-hidden">
               <iframe
                 src={site.resumePath}
                 className="w-full h-[calc(100vh-12rem)] min-h-[800px]"
                 title="Resume PDF"
+                loading="lazy"
               />
             </div>
-            <p className="mt-3 text-sm text-muted-foreground">
-              The PDF may not display on a phone. Use Download PDF above to open it.
-            </p>
           </section>
         </main>
       </div>
