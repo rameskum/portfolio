@@ -1,6 +1,10 @@
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import { describe, expect, it } from 'vitest';
-import { pageMetadata, profilePageJsonLd, SITE_URL } from './seo';
+import { OG_IMAGE_PATH, ogImageHash, pageMetadata, profilePageJsonLd, SITE_URL } from './seo';
 import { profile } from './profile';
+
+const ogImageUrl = `${OG_IMAGE_PATH}?v=${ogImageHash(readFileSync(join(process.cwd(), 'public', 'og-image.png')))}`;
 
 describe('pageMetadata', () => {
   const meta = pageMetadata({ path: '/resume', title: 'Resume | Ada', description: 'About Ada' });
@@ -18,8 +22,14 @@ describe('pageMetadata', () => {
       title: 'Resume | Ada',
       description: 'About Ada',
       url: '/resume',
-      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Resume | Ada' }],
+      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: 'Resume | Ada' }],
     });
+  });
+
+  it('addresses the image by a version that changes with its bytes', () => {
+    expect(ogImageHash(Buffer.from('card v1'))).not.toBe(ogImageHash(Buffer.from('card v2')));
+    expect(ogImageHash(Buffer.from('card v1'))).toMatch(/^[0-9a-f]{8}$/);
+    expect(ogImageUrl).toMatch(/^\/og-image\.png\?v=[0-9a-f]{8}$/);
   });
 
   it('declares a complete Twitter block', () => {
@@ -27,12 +37,13 @@ describe('pageMetadata', () => {
       card: 'summary_large_image',
       title: 'Resume | Ada',
       description: 'About Ada',
-      images: ['/og-image.png'],
+      images: [ogImageUrl],
     });
   });
 });
 
 describe('site identity', () => {
+
   it('has a site URL without a trailing slash', () => {
     expect(SITE_URL).toMatch(/^https:\/\/[^/]+$/);
   });

@@ -1,3 +1,6 @@
+import { createHash } from 'crypto';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import type { Metadata } from 'next';
 import { socials } from './content';
 import { profile } from './profile';
@@ -12,8 +15,20 @@ import { profile } from './profile';
 export const SITE_URL = 'https://rameskum.com';
 export const SITE_NAME = profile.name;
 
+// Link previews (LinkedIn, Slack, Cloudflare) cache the image by its address,
+// so the address carries a short hash of the file's bytes: a new image gets a
+// new address and the old cached card is no longer used. The plain path keeps
+// serving the same file.
+export const OG_IMAGE_PATH = '/og-image.png';
+
+export function ogImageHash(file: Buffer): string {
+  return createHash('sha256').update(file).digest('hex').slice(0, 8);
+}
+
+const OG_IMAGE_HASH = ogImageHash(readFileSync(join(process.cwd(), 'public', 'og-image.png')));
+
 const OG_IMAGE = {
-  url: '/og-image.png',
+  url: `${OG_IMAGE_PATH}?v=${OG_IMAGE_HASH}`,
   width: 1200,
   height: 630,
 } as const;
