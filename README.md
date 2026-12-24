@@ -2,7 +2,7 @@
 
 Personal portfolio site for Ramesh Kumar, senior backend & data engineer. Live at [rameskum.com](https://rameskum.com).
 
-A one-screen homepage drawn as a room with a homelab rack and a sleeping dog: each unit opens a page about me, a project, the resume or the dog. A `/resume` page shows the resume as text, with the PDF viewer and a download. Both come from `content/resume.json`.
+A one-screen homepage drawn as a room with a homelab rack and a sleeping dog: each unit opens a page about me, a project, the resume or the dog. A `/resume` page shows the resume as text, with a PDF download. Both come from `content/resume.json`.
 
 ## Tech Stack
 
@@ -32,7 +32,7 @@ Edit files, not React:
 ## Routes
 
 - `/` — the rack
-- `/resume` — the resume as text (no phone number or email), a PDF viewer and a download
+- `/resume` — the resume as text (no phone number or email), a PDF download and, from 1100px wide, a PDF viewer
 - `/writing`, `/writing/*` — 301 redirect to `blogs.rameskum.com`
 
 ## Development
