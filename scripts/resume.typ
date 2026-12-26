@@ -41,7 +41,6 @@
 #block(below: 0.6cm, text(blue, (
   contact("location-dot", r.location),
   contact("envelope", link(social("email"), social("email").slice(7))),
-  contact("phone", link("tel:" + r.phone, r.phone.replace(regex("^\+1(\d{3})(\d{3})(\d{4})$"), m => "(" + m.captures.at(0) + ") " + m.captures.slice(1).join("-")))),
   contact("linkedin", link(social("linkedin"), social("linkedin").split("/").last())),
   contact("github", link(social("github"), social("github").split("/").last())),
 ).join(h(0.2cm) + "|" + h(0.2cm))))
