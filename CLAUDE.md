@@ -39,7 +39,7 @@ Copy lives in `content/` and is validated by Zod schemas in `lib/schemas.ts`:
 
 ### Resume
 
-`content/resume.json` is the only place the resume is written; name, headline, email and links come from `content/profile.md` and `content/socials.json`. `scripts/render-resume.mjs` (run before `dev` and `build`) compiles `scripts/resume.typ` with the Typst npm compiler (fonts and icons in `assets/`) into `public/resume.pdf`, which is gitignored, then turns its pages into pictures for phones, which do not display an embedded PDF. `lib/content.ts` validates the JSON with `ResumeSchema` and exports `resume`, and `lib/resume.ts`'s `resumeText()` builds the HTML blocks for `/resume` straight from it, leaving out the phone number and email (the PDF keeps both as links; `lib/resume.test.ts` guards this and the summary stating the years in `profile.md`).
+`content/resume.json` is the only place the resume is written; name, headline, email and links come from `content/profile.md` and `content/socials.json`. `scripts/render-resume.mjs` (run before `dev` and `build`) compiles `scripts/resume.typ` with the Typst npm compiler (fonts and icons in `assets/`) into `public/resume.pdf`, which is gitignored, then turns its pages into pictures for phones, which do not display an embedded PDF. `lib/content.ts` validates the JSON with `ResumeSchema` and exports `resume`, and `lib/resume.ts`'s `resumeText()` builds the HTML blocks for `/resume` straight from it, leaving out the email address (the PDF keeps it as a link and carries no phone number; `lib/resume.test.ts` guards this and the summary stating the years in `profile.md`).
 
 `/writing` and `/writing/*` are 301-redirected to the blog in `next.config.ts`.
 

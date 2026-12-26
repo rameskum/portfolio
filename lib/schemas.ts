@@ -67,7 +67,6 @@ export const DogSchema = z.object({
 
 export const ResumeSchema = z.object({
   location: z.string().min(1),
-  phone: z.string().min(1),
   summary: z.string().min(1),
   skills: z.array(z.object({ label: z.string().min(1), details: z.string().min(1) })).min(1),
   experience: z.array(

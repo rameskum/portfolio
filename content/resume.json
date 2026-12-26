@@ -1,6 +1,5 @@
 {
   "location": "Toronto, Canada",
-  "phone": "+14375187719",
   "summary": "Senior backend and data engineer with 10+ years of experience building Java and Spring Boot services, enterprise integrations, and data migration solutions. Experienced in modernizing data-intensive applications for Azure Kubernetes Service (AKS) and developing Java-orchestrated Spark and Databricks workflows to migrate Apache Iceberg datasets from HDFS to Unity Catalog-managed Delta Lake tables.",
   "skills": [
     {
