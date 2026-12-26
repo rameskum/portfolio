@@ -35,8 +35,8 @@ export type ResumeBlock =
   | { type: 'p'; label?: string; text: string }
   | { type: 'list'; items: string[] };
 
-// /resume leaves out the phone number and email on purpose, so the page text
-// does not hand them to a scraper.
+// /resume leaves out the email address on purpose, so the page text
+// does not hand it to a scraper.
 export function resumeBlocks(resume: Resume, name: string, headline: string): ResumeBlock[] {
   return [
     { type: 'h1', text: name },

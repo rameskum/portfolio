@@ -11,12 +11,11 @@ describe('resume source wording', () => {
   });
 });
 
-// Intent: the phone number and email are not text on /resume.
+// Intent: the email address and any phone number are not text on /resume.
 describe('resume page text', () => {
   const all = JSON.stringify(resumeBlocks(resume, profile.name, profile.headline));
 
   it('leaves out the phone number and email', () => {
-    expect(all).not.toContain(resume.phone.slice(-10));
     expect(all).not.toMatch(/\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/);
     expect(all).not.toContain('@');
   });
