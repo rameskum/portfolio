@@ -1,10 +1,11 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { describe, expect, it } from 'vitest';
-import { OG_IMAGE_PATH, ogImageHash, pageMetadata, profilePageJsonLd, SITE_URL } from './seo';
+import { contentHash } from './hash';
+import { OG_IMAGE_PATH, pageMetadata, profilePageJsonLd, SITE_URL } from './seo';
 import { profile } from './profile';
 
-const ogImageUrl = `${OG_IMAGE_PATH}?v=${ogImageHash(readFileSync(join(process.cwd(), 'public', 'og-image.png')))}`;
+const ogImageUrl = `${OG_IMAGE_PATH}?v=${contentHash(readFileSync(join(process.cwd(), 'public', 'og-image.png')))}`;
 
 describe('pageMetadata', () => {
   const meta = pageMetadata({ path: '/resume', title: 'Resume | Ada', description: 'About Ada' });
@@ -27,8 +28,8 @@ describe('pageMetadata', () => {
   });
 
   it('addresses the image by a version that changes with its bytes', () => {
-    expect(ogImageHash(Buffer.from('card v1'))).not.toBe(ogImageHash(Buffer.from('card v2')));
-    expect(ogImageHash(Buffer.from('card v1'))).toMatch(/^[0-9a-f]{8}$/);
+    expect(contentHash(Buffer.from('card v1'))).not.toBe(contentHash(Buffer.from('card v2')));
+    expect(contentHash(Buffer.from('card v1'))).toMatch(/^[0-9a-f]{8}$/);
     expect(ogImageUrl).toMatch(/^\/og-image\.png\?v=[0-9a-f]{8}$/);
   });
 

@@ -25,7 +25,7 @@ pnpm start        # serve the production build
 
 Single-screen site. `app/page.tsx` is `force-static` and renders `components/rack.tsx`: a drawn homelab rack with units for About, the resume, each project and the dog. From 1100px wide a closed page also shows a window and the sleeping dog beside the rack, and the root font size grows with the screen. The only other route is `app/resume` (the resume as static text, then a download and, from 1100px wide, a PDF viewer for the generated `public/resume.pdf`). The homepage works without client JavaScript: each unit is a `<details>` sharing `name="rack"`, and each panel's `id` sits inside its `<details>` so the browser opens it from a fragment such as `/#tallynest`. Avoid `'use client'` and client-side hooks there. The one inline script, in `components/light-switch.tsx`, remembers the light switch; the switch itself is CSS.
 
-The open panel and its `[x]` close control are absolutely placed against `.rk-page` (`app/globals.css`), so no element between it and them may be positioned or transformed. The `[x]` is part of the `<summary>`, which is why it closes without script.
+The open panel and its `[x]` close control are absolutely placed against `.rk-page` (`app/globals.css`; on short screens wider than 720px they are fixed to the screen instead), so no element between it and them may be positioned or transformed. The `[x]` is part of the `<summary>`, which is why it closes without script.
 
 ### Content is data, not JSX
 
@@ -39,7 +39,7 @@ Copy lives in `content/` and is validated by Zod schemas in `lib/schemas.ts`:
 
 ### Resume
 
-`content/resume.json` is the only place the resume is written; name, headline, email and links come from `content/profile.md` and `content/socials.json`. `scripts/render-resume.mjs` (run before `dev` and `build`) compiles `scripts/resume.typ` with the Typst npm compiler (fonts and icons in `assets/`) into `public/resume.pdf`, which is gitignored, then turns its pages into pictures for phones, which do not display an embedded PDF. `lib/content.ts` validates the JSON with `ResumeSchema` and exports `resume`, and `lib/resume.ts`'s `resumeText()` builds the HTML blocks for `/resume` straight from it, leaving out the email address (the PDF keeps it as a link and carries no phone number; `lib/resume.test.ts` guards this and the summary stating the years in `profile.md`).
+`content/resume.json` is the only place the resume is written; name, headline, email and links come from `content/profile.md` and `content/socials.json`. `scripts/render-resume.mjs` (run before `dev` and `build`) compiles `scripts/resume.typ` with the Typst npm compiler (fonts and icons in `assets/`) into `public/resume.pdf`, which is gitignored, then turns its pages into pictures (256-colour PNGs, addressed by a hash of their bytes) for phones, which do not display an embedded PDF. `lib/content.ts` validates the JSON with `ResumeSchema` and exports `resume`, and `lib/resume.ts`'s `resumeText()` builds the HTML blocks for `/resume` straight from it, leaving out the email address (the PDF keeps it as a link and carries no phone number; `lib/resume.test.ts` guards this and the summary stating the years in `profile.md`).
 
 `/writing` and `/writing/*` are 301-redirected to the blog in `next.config.ts`.
 

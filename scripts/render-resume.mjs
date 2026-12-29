@@ -6,6 +6,7 @@ import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { NodeCompiler } from '@myriaddreamin/typst-ts-node-compiler';
 import { pdf } from 'pdf-to-img';
+import sharp from 'sharp';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = fileURLToPath(new URL('../public/resume.pdf', import.meta.url));
@@ -22,6 +23,9 @@ let page = 0;
 // Scale 3 keeps the small print sharp on a high-density screen.
 for await (const image of await pdf(source, { scale: 3 })) {
   page += 1;
-  await writeFile(new URL(`page-${page}.png`, out), image);
+  // A page is text and a few flat colours, so 256 colours look the same at
+  // well under half the size.
+  const small = await sharp(image).png({ palette: true, compressionLevel: 9 }).toBuffer();
+  await writeFile(new URL(`page-${page}.png`, out), small);
 }
 console.log(`resume: drew the PDF and ${page} page picture(s)`);
