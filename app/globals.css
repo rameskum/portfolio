@@ -864,6 +864,42 @@ html:has(.rk) {
     padding: 1.25rem 1.25rem 1.5rem;
   }
 }
+/* Short screens scroll the closed page, but an open panel must stay on screen
+   with its title and [x]. */
+/* Wide: the rack beside the panel stays usable and scrolls, so the panel is
+   placed against the screen, with the page's own side edges. */
+@media (width > 720px) and (height < 44rem) {
+  .rk-pan,
+  .rk-x {
+    position: fixed;
+  }
+  .rk-pan {
+    bottom: 1rem;
+    left: calc(max(0px, (100% - 90rem) / 2) + var(--start) + var(--rack) + var(--gap));
+    right: calc(max(0px, (100% - 90rem) / 2) + var(--end));
+  }
+  .rk-x {
+    right: calc(max(0px, (100% - 90rem) / 2) + var(--end) + 0.375rem);
+  }
+}
+/* Phones: the panel covers the rack, so the page shrinks to the screen. */
+@media (width <= 720px) and (height < 46.25rem) {
+  .rk:has(details[open]) {
+    height: 100dvh;
+    min-height: 0;
+    overflow: clip;
+  }
+  .rk:has(details[open]) .rk-page {
+    min-height: 0;
+  }
+}
+/* Narrower than this, the full-size name runs under the light switch. */
+@media (width < 340px) {
+  .rk-nm,
+  .rk:has(details[open]) .rk-nm {
+    font-size: 1.75rem;
+  }
+}
 @media (max-width: 360px) {
   .rk-label {
     left: 2.25rem;

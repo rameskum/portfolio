@@ -1,8 +1,8 @@
-import { createHash } from 'crypto';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import type { Metadata } from 'next';
 import { socials } from './content';
+import { contentHash } from './hash';
 import { profile } from './profile';
 
 // Shared SEO building blocks. Next.js merges metadata shallowly at the
@@ -21,11 +21,7 @@ export const SITE_NAME = profile.name;
 // serving the same file.
 export const OG_IMAGE_PATH = '/og-image.png';
 
-export function ogImageHash(file: Buffer): string {
-  return createHash('sha256').update(file).digest('hex').slice(0, 8);
-}
-
-const OG_IMAGE_HASH = ogImageHash(readFileSync(join(process.cwd(), 'public', 'og-image.png')));
+const OG_IMAGE_HASH = contentHash(readFileSync(join(process.cwd(), 'public', 'og-image.png')));
 
 const OG_IMAGE = {
   url: `${OG_IMAGE_PATH}?v=${OG_IMAGE_HASH}`,
