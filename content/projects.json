@@ -26,10 +26,7 @@
     "text": "Import bank statements, split each expense between the people it belongs to, and settle up every cycle, exact to the cent.",
     "flow": ["Import", "Split", "Settle"],
     "stack": "Next.js, TypeScript, PostgreSQL, Drizzle, Clerk",
-    "link": {
-      "label": "Open TallyNest",
-      "href": "https://tallynest.labgrid.dev"
-    }
+    "links": [{ "label": "Open TallyNest", "href": "https://tallynest.labgrid.dev" }]
   },
   {
     "id": "dotfiles",
@@ -44,10 +41,7 @@
     "text": "One command sets up the same shell and tools on Linux and macOS.",
     "flow": ["One command", "Same setup"],
     "stack": "chezmoi, mise, nvm, SDKMAN",
-    "link": {
-      "label": "View the code",
-      "href": "https://github.com/rameskum/dotfiles"
-    }
+    "links": [{ "label": "View the code", "href": "https://github.com/rameskum/dotfiles" }]
   },
   {
     "id": "store",
@@ -62,9 +56,9 @@
     "text": "An admin for products and orders across several shops, and the storefront that sells from it.",
     "flow": ["Admin", "Products", "Storefront"],
     "stack": "Next.js, Prisma, PostgreSQL, Stripe, Clerk",
-    "link": {
-      "label": "View the code",
-      "href": "https://github.com/rameskum/ecommerce-store"
-    }
+    "links": [
+      { "label": "Admin code", "href": "https://github.com/rameskum/ecommerce-admin" },
+      { "label": "Storefront code", "href": "https://github.com/rameskum/ecommerce-store" }
+    ]
   }
 ]

@@ -46,7 +46,7 @@ export const ProjectSchema = ContentFlagsSchema.extend({
   flow: z.array(z.string()),
   // Comma-separated; the panel shows one chip per name.
   stack: z.string(),
-  link: z.object({ label: z.string(), href: z.string().url() }).optional(),
+  links: z.array(z.object({ label: z.string(), href: z.string().url() })).optional(),
 });
 
 export const AboutSchema = z.object({

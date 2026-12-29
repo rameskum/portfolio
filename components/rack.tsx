@@ -115,8 +115,12 @@ export function Rack() {
                   <h3 className="rk-name">{project.name}</h3>
                   <p className="rk-kind">{project.kind}, {project.years}</p>
                   <p className="rk-text">{project.text}</p>
-                  {project.link && (
-                    <a className="rk-go" href={project.link.href}>{project.link.label}</a>
+                  {project.links && (
+                    <p className="rk-goes">
+                      {project.links.map((link) => (
+                        <a key={link.href} className="rk-go" href={link.href}>{link.label}</a>
+                      ))}
+                    </p>
                   )}
                   <ol className="rk-flow">
                     {project.flow.map((step) => (
