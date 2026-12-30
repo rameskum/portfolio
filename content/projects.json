@@ -5,12 +5,12 @@
     "order": 1,
     "label": "HOMELAB",
     "drawing": "bays",
-    "fact": "8 hosts",
+    "fact": "One repo",
     "name": "Homelab",
     "kind": "Self-hosted platform",
     "years": "2021–now",
-    "text": "Eight hosts described in one repository. A change is checked, then GitHub Actions deploys it with Docker Compose, Ansible and OpenTofu.",
-    "flow": ["Change", "Checks", "Deploy", "8 hosts"],
+    "text": "Every host is described in one repository. A change is checked, then GitHub Actions deploys it with Docker Compose, Ansible and OpenTofu.",
+    "flow": ["Change", "Checks", "Deploy", "Hosts"],
     "stack": "Proxmox, Unraid, Docker, Ansible, OpenTofu, Traefik, GitHub Actions"
   },
   {
