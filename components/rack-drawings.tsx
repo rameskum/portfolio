@@ -56,7 +56,7 @@ const UNIT_ART: Record<UnitDrawing, Rect[]> = {
     ['p-pap', 52, 5, 31, 1],
     ['p-pl', 52, 6, 31, 1],
   ],
-  // Eight drive bays, one for each host, in two groups of four.
+  // Eight drive bays in two groups of four.
   bays: range(8).flatMap((i): Rect[] => {
     const x = 60 + i * 3 + (i > 3 ? 1 : 0);
     return [['p-bay', x, 2, 2, 10], ['p-led', x, 10, 1, 1]];
