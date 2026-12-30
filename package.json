@@ -2,7 +2,7 @@
   "name": "rameskum-portfolio-v3",
   "version": "3.0.0",
   "private": true,
-  "packageManager": "pnpm@9.11.0",
+  "packageManager": "pnpm@11.29.1",
   "engines": {
     "node": ">=24.0.0 <25.0.0"
   },
@@ -10,7 +10,6 @@
     "dev": "node scripts/render-resume.mjs && next dev",
     "build": "node scripts/render-resume.mjs && next build",
     "start": "next start",
-    "lint": "next lint",
     "type-check": "tsc --noEmit",
     "test": "vitest run"
   },
@@ -19,19 +18,16 @@
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-markdown": "^10.1.0",
-    "remark-gfm": "^4.0.1",
     "tailwind-merge": "^3.7.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@myriaddreamin/typst-ts-node-compiler": "0.7.0",
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^22.20.8",
+    "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.0.2",
     "pdf-to-img": "7.0.2",
-    "postcss": "^8.5.35",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
