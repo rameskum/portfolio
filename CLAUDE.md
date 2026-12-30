@@ -2,11 +2,11 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Personal portfolio for Ramesh Kumar (rameskum.com): Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 3, deployed on Netlify.
+Personal portfolio for Ramesh Kumar (rameskum.com): Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, deployed on Netlify.
 
 ## Commands
 
-Package manager is pnpm (pinned `9.11.0`); Node 24 (`.nvmrc`, `engines` is `>=24 <25`).
+Package manager is pnpm (pinned `11.29.1`); Node 24 (`.nvmrc`, `engines` is `>=24 <25`).
 
 ```bash
 pnpm install
@@ -17,7 +17,7 @@ pnpm test         # vitest run
 pnpm start        # serve the production build
 ```
 
-- `pnpm test` runs vitest over `lib/**/*.test.ts` and `components/**/*.test.tsx` (there are no component tests today). There is no ESLint config. `pnpm lint` runs `next lint`, which Next 16 removed (it fails with "Invalid project directory ... /lint"); rely on `pnpm type-check`, `pnpm test` and `pnpm build`.
+- `pnpm test` runs vitest over `lib/**/*.test.ts` and `components/**/*.test.tsx` (there are no component tests today). There is no ESLint config or lint script; rely on `pnpm type-check`, `pnpm test` and `pnpm build`.
 - `pnpm build` is the real validation: content is Zod-validated at module load, so a malformed JSON/profile file fails the build.
 - `scripts/render-resume.mjs` runs before `dev` and `build` and writes `public/resume.pdf` and `public/resume-pages/` (both gitignored) from `content/resume.json`.
 

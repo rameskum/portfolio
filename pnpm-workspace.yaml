@@ -1,0 +1,8 @@
+# Install scripts pnpm may run. The watcher ships a prebuilt binary and the build
+# does not watch files, so its script stays off.
+allowBuilds:
+  '@parcel/watcher': false
+
+# yaml is an optional peer of Vite (test tooling); older releases have GHSA-48c2-rrv3-qjmp.
+overrides:
+  'yaml@<2.8.3': ^2.8.3
