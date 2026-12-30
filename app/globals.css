@@ -822,6 +822,9 @@ html:has(.rk) {
     max-width: 25rem;
     margin: 0 auto;
     padding-bottom: 2.25rem;
+    /* The rack's finished height, so its top edge stays put while the page is
+       still arriving: the fixed parts, then each 3rem unit and its gap. */
+    min-height: calc(12.5rem + var(--units) * (3rem + 4px) + 8px);
   }
   .rk-case {
     padding: 0.75rem;

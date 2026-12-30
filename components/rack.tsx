@@ -58,7 +58,7 @@ export function Rack() {
           </nav>
         </div>
 
-        <div className="rk-left">
+        <div className="rk-left" style={{ '--units': projects.length + 3 } as React.CSSProperties}>
           <div className="rk-top">
             <Sheet />
             <MovingDog className="rk-nap" />
